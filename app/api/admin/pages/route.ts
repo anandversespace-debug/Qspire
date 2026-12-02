@@ -7,6 +7,7 @@ import {
   handleApiError,
   parseJsonBody,
   requireApiRole,
+  verifySameOrigin,
 } from "@/lib/api/errors";
 
 const pageContentSchema = z.object({
@@ -31,6 +32,7 @@ export async function GET() {
 
 export async function PUT(request: Request) {
   try {
+    verifySameOrigin(request);
     await requireApiRole("admin");
     const body = await parseJsonBody(request);
     const parsed = pageContentSchema.safeParse(body);

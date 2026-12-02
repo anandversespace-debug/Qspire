@@ -14,6 +14,7 @@ import {
   handleApiError,
   parseJsonBody,
   requireApiRole,
+  verifySameOrigin,
 } from "@/lib/api/errors";
 
 const blogPostSchema = z.object({
@@ -50,6 +51,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    verifySameOrigin(request);
     await requireApiRole("any");
     const body = await parseJsonBody(request);
     const parsed = blogPostSchema.safeParse(body);
@@ -91,6 +93,7 @@ export async function POST(request: Request) {
 
 export async function PUT(request: Request) {
   try {
+    verifySameOrigin(request);
     await requireApiRole("any");
     const body = await parseJsonBody(request);
     const parsed = blogPostSchema.extend({ id: z.string().min(1) }).safeParse(body);
@@ -128,6 +131,7 @@ export async function PUT(request: Request) {
 
 export async function DELETE(request: Request) {
   try {
+    verifySameOrigin(request);
     await requireApiRole("any");
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");

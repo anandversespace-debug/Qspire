@@ -13,9 +13,9 @@ export function PublicShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const isAdminRoute = pathname.startsWith("/admin");
+  const isStandaloneRoute = pathname.startsWith("/admin") || pathname.startsWith("/setup");
 
-  if (isAdminRoute) {
+  if (isStandaloneRoute) {
     return <>{children}</>;
   }
 

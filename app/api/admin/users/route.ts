@@ -1,17 +1,23 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createUser, deleteUser, listUsers, updateUser } from "@/lib/cms/users";
+import { logAuditEvent } from "@/lib/cms/security";
 import {
   ApiError,
+  getClientIp,
   handleApiError,
   parseJsonBody,
   requireApiRole,
+  verifySameOrigin,
 } from "@/lib/api/errors";
 
 const createUserSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters."),
   email: z.string().trim().email("Please enter a valid email address."),
-  password: z.string().min(8, "Password must be at least 8 characters."),
+  password: z
+    .string()
+    .min(15, "Password must be at least 15 characters.")
+    .max(128, "Password must be 128 characters or less."),
   role: z.enum(["admin", "editor"]),
 });
 
@@ -20,7 +26,7 @@ const updateUserSchema = z.object({
   name: z.string().trim().min(2).optional(),
   role: z.enum(["admin", "editor"]).optional(),
   active: z.boolean().optional(),
-  password: z.string().min(8).optional().or(z.literal("")),
+  password: z.string().min(15).max(128).optional().or(z.literal("")),
 });
 
 export async function GET() {
@@ -35,7 +41,8 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    await requireApiRole("admin");
+    verifySameOrigin(request);
+    const session = await requireApiRole("admin");
     const body = await parseJsonBody(request);
     const parsed = createUserSchema.safeParse(body);
     if (!parsed.success) {
@@ -47,6 +54,12 @@ export async function POST(request: Request) {
 
     try {
       const user = await createUser(parsed.data);
+      await logAuditEvent({
+        action: "user_created",
+        actorEmail: session.email,
+        ip: getClientIp(request),
+        details: `Created ${user.role} (${user.email})`,
+      });
       return NextResponse.json({ ok: true, user }, { status: 201 });
     } catch (err) {
       if (err instanceof Error && err.message.includes("already exists")) {
@@ -61,6 +74,7 @@ export async function POST(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
+    verifySameOrigin(request);
     const session = await requireApiRole("admin");
     const body = await parseJsonBody(request);
     const parsed = updateUserSchema.safeParse(body);
@@ -79,6 +93,13 @@ export async function PATCH(request: Request) {
     if (!updated) {
       throw new ApiError(404, "User not found.");
     }
+
+    await logAuditEvent({
+      action: "user_updated",
+      actorEmail: session.email,
+      ip: getClientIp(request),
+      details: `Updated ${updated.email} (role: ${updated.role}, active: ${updated.active})`,
+    });
     return NextResponse.json({ ok: true, user: updated });
   } catch (err) {
     return handleApiError(err, "PATCH /api/admin/users");
@@ -87,6 +108,7 @@ export async function PATCH(request: Request) {
 
 export async function DELETE(request: Request) {
   try {
+    verifySameOrigin(request);
     const session = await requireApiRole("admin");
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
@@ -102,6 +124,13 @@ export async function DELETE(request: Request) {
     if (!deleted) {
       throw new ApiError(404, "User not found.");
     }
+
+    await logAuditEvent({
+      action: "user_deleted",
+      actorEmail: session.email,
+      ip: getClientIp(request),
+      details: `Deleted user ID ${id}`,
+    });
     return NextResponse.json({ ok: true });
   } catch (err) {
     return handleApiError(err, "DELETE /api/admin/users");

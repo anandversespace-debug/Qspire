@@ -11,6 +11,7 @@ import {
   handleApiError,
   parseJsonBody,
   requireApiRole,
+  verifySameOrigin,
 } from "@/lib/api/errors";
 
 const patchSchema = z.object({
@@ -32,6 +33,7 @@ export async function GET(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
+    verifySameOrigin(request);
     await requireApiRole("admin");
     const body = await parseJsonBody(request);
     const parsed = patchSchema.safeParse(body);
@@ -50,6 +52,7 @@ export async function PATCH(request: Request) {
 
 export async function DELETE(request: Request) {
   try {
+    verifySameOrigin(request);
     await requireApiRole("admin");
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");

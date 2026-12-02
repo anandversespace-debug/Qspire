@@ -13,6 +13,34 @@ export class ApiError extends Error {
   }
 }
 
+export function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+/**
+ * Validates that mutating requests originate from the same host (CSRF protection).
+ */
+export function verifySameOrigin(request: Request): void {
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("host");
+  if (!origin || !host) return;
+
+  try {
+    const originHost = new URL(origin).host;
+    if (originHost !== host) {
+      throw new ApiError(403, "Cross-origin request rejected.");
+    }
+  } catch (err) {
+    if (err instanceof ApiError) throw err;
+    throw new ApiError(403, "Invalid request origin.");
+  }
+}
+
 export async function parseJsonBody(request: Request): Promise<unknown> {
   try {
     return await request.json();

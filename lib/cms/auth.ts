@@ -1,6 +1,8 @@
 import crypto from "crypto";
+import argon2 from "argon2";
 import { cookies } from "next/headers";
 import type { AdminSession, UserRole } from "@/lib/cms/types";
+import { findActiveSessionByTokenHash } from "@/lib/cms/security";
 
 export const ADMIN_COOKIE_NAME = "qspire_admin_session";
 
@@ -16,23 +18,61 @@ export function getBootstrapAdminCredentials() {
   };
 }
 
-export function hashPassword(password: string): string {
-  const salt = crypto.randomBytes(16).toString("hex");
-  const derived = crypto.scryptSync(password, salt, 64).toString("hex");
-  return `${salt}:${derived}`;
+export async function hashPassword(password: string): Promise<string> {
+  return argon2.hash(password, {
+    type: argon2.argon2id,
+    memoryCost: 65536,
+    timeCost: 3,
+    parallelism: 1,
+  });
 }
 
-export function verifyPassword(password: string, storedHash: string): boolean {
+// Precomputed dummy Argon2id hash for constant-time rejection of unknown emails
+let cachedDummyHash: string | null = null;
+export async function verifyDummyPassword(password: string): Promise<void> {
+  if (!cachedDummyHash) {
+    cachedDummyHash = await hashPassword("dummy-timing-protection-password-qspire");
+  }
+  try {
+    await argon2.verify(cachedDummyHash, password);
+  } catch {
+    // Ignore
+  }
+}
+
+export async function verifyPassword(
+  password: string,
+  storedHash: string
+): Promise<{ valid: boolean; needsRehash: boolean }> {
+  if (storedHash.startsWith("$argon2")) {
+    try {
+      const valid = await argon2.verify(storedHash, password);
+      return { valid, needsRehash: false };
+    } catch {
+      return { valid: false, needsRehash: false };
+    }
+  }
+
+  // Backward-compatible verification for legacy scrypt salt:hash records
   const parts = storedHash.split(":");
-  if (parts.length !== 2) return false;
+  if (parts.length !== 2) return { valid: false, needsRehash: false };
   const [salt, originalHex] = parts;
   const derived = crypto.scryptSync(password, salt, 64);
   const original = Buffer.from(originalHex, "hex");
-  if (derived.length !== original.length) return false;
-  return crypto.timingSafeEqual(derived, original);
+  if (derived.length !== original.length) return { valid: false, needsRehash: false };
+  const valid = crypto.timingSafeEqual(derived, original);
+  return { valid, needsRehash: valid };
 }
 
-export function createAdminToken(session: AdminSession): string {
+export function hashToken(rawToken: string): string {
+  return crypto.createHash("sha256").update(rawToken).digest("hex");
+}
+
+/**
+ * Creates an HMAC-signed cookie token containing a random 256-bit session ID (`sid`)
+ * plus user metadata for fast Edge/Proxy middleware checks, paired with MongoDB session storage.
+ */
+export function createAdminToken(session: AdminSession & { sid: string }): string {
   const payload = Buffer.from(
     JSON.stringify({ ...session, iat: Date.now() })
   ).toString("base64url");
@@ -43,7 +83,9 @@ export function createAdminToken(session: AdminSession): string {
   return `${payload}.${sig}`;
 }
 
-export function parseAdminToken(token: string | undefined): AdminSession | null {
+export function parseAdminToken(
+  token: string | undefined
+): (AdminSession & { sid?: string }) | null {
   if (!token) return null;
   const parts = token.split(".");
   if (parts.length !== 2) return null;
@@ -67,6 +109,7 @@ export function parseAdminToken(token: string | undefined): AdminSession | null 
       name: String(decoded.name || decoded.email),
       email: String(decoded.email),
       role: decoded.role as UserRole,
+      sid: decoded.sid ? String(decoded.sid) : undefined,
     };
   } catch {
     return null;
@@ -76,7 +119,20 @@ export function parseAdminToken(token: string | undefined): AdminSession | null 
 export async function getAdminSession(): Promise<AdminSession | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
-  return parseAdminToken(token);
+  const parsed = parseAdminToken(token);
+  if (!parsed) return null;
+
+  if (parsed.sid) {
+    const dbSession = await findActiveSessionByTokenHash(hashToken(parsed.sid));
+    if (!dbSession) return null;
+  }
+
+  return {
+    userId: parsed.userId,
+    name: parsed.name,
+    email: parsed.email,
+    role: parsed.role,
+  };
 }
 
 export async function isAdminAuthenticated(): Promise<boolean> {
@@ -84,7 +140,9 @@ export async function isAdminAuthenticated(): Promise<boolean> {
   return session !== null;
 }
 
-export async function hasAdminRole(requiredRole: UserRole | "any"): Promise<AdminSession | null> {
+export async function hasAdminRole(
+  requiredRole: UserRole | "any"
+): Promise<AdminSession | null> {
   const session = await getAdminSession();
   if (!session) return null;
   if (requiredRole === "any") return session;

@@ -138,14 +138,15 @@ export function UsersManager({
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="user-password" required>Password (min 8 chars)</Label>
+                <Label htmlFor="user-password" required>Password (15–128 chars)</Label>
                 <Input
                   id="user-password"
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Minimum 8 characters"
-                  minLength={8}
+                  placeholder="Minimum 15 characters (passphrase recommended)"
+                  minLength={15}
+                  maxLength={128}
                   required
                 />
               </div>

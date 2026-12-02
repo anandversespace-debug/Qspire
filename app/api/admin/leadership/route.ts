@@ -10,7 +10,7 @@ import {
 } from "@/lib/cms/store";
 import type { LeadershipMember } from "@/lib/cms/types";
 import { deleteObjectFromS3, uploadObjectToS3 } from "@/lib/storage/s3";
-import { ApiError, handleApiError, requireApiRole } from "@/lib/api/errors";
+import { ApiError, handleApiError, requireApiRole, verifySameOrigin } from "@/lib/api/errors";
 
 const ALLOWED_IMAGE_EXTS = [".jpg", ".jpeg", ".png", ".webp"] as const;
 const ALLOWED_IMAGE_MIMES = [
@@ -67,6 +67,7 @@ export async function GET() {
 export async function POST(request: Request) {
   let uploadedKey: string | undefined;
   try {
+    verifySameOrigin(request);
     await requireApiRole("admin");
 
     let formData: FormData;
@@ -121,6 +122,7 @@ export async function POST(request: Request) {
 export async function PUT(request: Request) {
   let uploadedKey: string | undefined;
   try {
+    verifySameOrigin(request);
     await requireApiRole("admin");
 
     let formData: FormData;
@@ -199,6 +201,7 @@ export async function PUT(request: Request) {
 
 export async function DELETE(request: Request) {
   try {
+    verifySameOrigin(request);
     await requireApiRole("admin");
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
