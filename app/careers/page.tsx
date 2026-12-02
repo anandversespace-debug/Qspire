@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { CAREERS_CONTENT } from "@/lib/content/pages";
 import { getPageContent } from "@/lib/cms/store";
+import { buildPageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ResumeApplicationForm } from "@/components/forms/ResumeApplicationForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Careers",
   description:
     "Explore career opportunities at Qspire Techno Solutions across Product Development, Trainings, Placements and HR Services.",
-  alternates: { canonical: "/careers" },
-};
+  path: "/careers",
+});
 
 export const dynamic = "force-dynamic";
 

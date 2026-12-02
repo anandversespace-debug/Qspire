@@ -2,18 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { RESOURCES_CONTENT } from "@/lib/content/pages";
+import { buildPageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Resources",
   description:
     "Learning and career insights, events information and frequently asked questions at Qspire Techno Solutions.",
-  alternates: { canonical: "/resources" },
-};
+  path: "/resources",
+});
 
 export default function ResourcesPage() {
   return (

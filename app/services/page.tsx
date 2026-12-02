@@ -3,17 +3,18 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { HOME_CONTENT } from "@/lib/content/home";
+import { buildPageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Services",
   description:
     "Explore Qspire Techno Solutions services across Product Development, Trainings, Placements and HR Services.",
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 export default function ServicesOverviewPage() {
   return (

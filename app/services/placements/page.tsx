@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PLACEMENTS_CONTENT } from "@/lib/content/services";
+import { buildPageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ProcessTimeline } from "@/components/shared/ProcessTimeline";
@@ -8,12 +9,12 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { ResumeApplicationForm } from "@/components/forms/ResumeApplicationForm";
 import { EmployerEnquiryForm } from "@/components/forms/EmployerEnquiryForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Placements",
   description:
     "Explore IT and Non-IT career preparation, placement support, candidate registration and employer enquiry at Qspire.",
-  alternates: { canonical: "/services/placements" },
-};
+  path: "/services/placements",
+});
 
 export default function PlacementsPage() {
   return (

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ABOUT_CONTENT } from "@/lib/content/about";
 import { getLeadershipMembers, getPageContent } from "@/lib/cms/store";
+import { buildPageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ImagePlaceholder } from "@/components/shared/ImagePlaceholder";
@@ -9,12 +10,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Reveal } from "@/components/shared/Reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About Us",
   description:
     "Learn about Qspire Techno Solutions Pvt. Ltd., our vision, mission, values and leadership team.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 export const dynamic = "force-dynamic";
 

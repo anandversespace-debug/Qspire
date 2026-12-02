@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, User } from "lucide-react";
-import { getBlogPostBySlug } from "@/lib/cms/store";
+import { getBlogPostBySlug, getSiteSettings } from "@/lib/cms/store";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { generateOpenGraph, generateTwitterCard } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -17,12 +19,24 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
   if (!post || !post.published) {
-    return { title: "Article Not Found" };
+    return { title: "Article Not Found", robots: { index: false, follow: false } };
   }
+
+  const path = `/blog/${post.slug}`;
+  const ogImage = `/blog/${post.slug}/opengraph-image`;
+  const description = post.excerpt.slice(0, 160);
+
   return {
     title: post.title,
-    description: post.excerpt,
-    alternates: { canonical: `/blog/${post.slug}` },
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      ...generateOpenGraph(post.title, description, path, ogImage, "article"),
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt,
+      authors: [post.author],
+    },
+    twitter: generateTwitterCard(post.title, description, ogImage),
   };
 }
 
@@ -32,7 +46,10 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await getBlogPostBySlug(slug);
+  const [post, settings] = await Promise.all([
+    getBlogPostBySlug(slug),
+    getSiteSettings(),
+  ]);
 
   if (!post || !post.published) {
     notFound();
@@ -40,8 +57,28 @@ export default async function BlogPostPage({
 
   const paragraphs = post.content.split(/\n\n+/).filter(Boolean);
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    author: {
+      "@type": "Person",
+      name: post.author,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: settings.companyName,
+      url: settings.url,
+    },
+    mainEntityOfPage: `${settings.url}/blog/${post.slug}`,
+  };
+
   return (
     <article className="site-section bg-[var(--background)]">
+      <JsonLd data={articleSchema} />
       <div className="site-container max-w-[760px] space-y-8">
         <Breadcrumb
           items={[

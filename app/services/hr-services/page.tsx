@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HR_SERVICES_CONTENT } from "@/lib/content/services";
+import { buildPageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ProcessTimeline } from "@/components/shared/ProcessTimeline";
@@ -7,12 +8,12 @@ import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HrEnquiryForm } from "@/components/forms/HrEnquiryForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "HR Services",
   description:
     "Recruitment, staffing and HR consulting solutions tailored to your organization.",
-  alternates: { canonical: "/services/hr-services" },
-};
+  path: "/services/hr-services",
+});
 
 export default function HrServicesPage() {
   return (

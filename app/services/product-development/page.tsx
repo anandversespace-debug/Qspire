@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PRODUCT_DEVELOPMENT_CONTENT } from "@/lib/content/services";
+import { buildPageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ProcessTimeline } from "@/components/shared/ProcessTimeline";
@@ -7,12 +8,12 @@ import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProjectEnquiryForm } from "@/components/forms/ProjectEnquiryForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Product Development",
   description:
     "Web applications, websites, mobile apps, custom software and ongoing maintenance built around your business needs.",
-  alternates: { canonical: "/services/product-development" },
-};
+  path: "/services/product-development",
+});
 
 export default function ProductDevelopmentPage() {
   return (

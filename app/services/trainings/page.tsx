@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TRAININGS_CONTENT } from "@/lib/content/services";
+import { buildPageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ProcessTimeline } from "@/components/shared/ProcessTimeline";
@@ -7,12 +8,12 @@ import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrainingsCoursesAndForm } from "@/components/services/TrainingsClient";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Trainings",
   description:
     "Explore Engineering and Sciences training programs, 3–4 month courses, internships and guided projects at Qspire.",
-  alternates: { canonical: "/services/trainings" },
-};
+  path: "/services/trainings",
+});
 
 export default function TrainingsPage() {
   return (

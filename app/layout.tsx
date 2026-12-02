@@ -1,8 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { PublicShell } from "@/components/layout/PublicShell";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { getSiteSettings } from "@/lib/cms/store";
 import { SITE_META } from "@/lib/content/site";
+import {
+  generateMetadataBase,
+  generateOpenGraph,
+  generateTwitterCard,
+  seoConfig,
+} from "@/lib/seo";
 import "./globals.css";
 
 const geist = Geist({
@@ -17,18 +24,47 @@ const mono = Geist_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#19006C",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
+  const title = `${settings.companyName} | ${settings.tagline}`;
+  const description = seoConfig.defaultDescription;
+
   return {
-    metadataBase: new URL(settings.url || SITE_META.url),
+    metadataBase: generateMetadataBase(settings.url || SITE_META.url),
     title: {
-      default: `${settings.companyName} | ${settings.tagline}`,
+      default: title,
       template: `%s | ${settings.shortName}`,
     },
-    description:
-      "Qspire Techno Solutions brings technology, education and career support together across Product Development, Trainings, Placements and HR Services.",
+    description,
+    keywords: [
+      "Qspire Techno Solutions",
+      "Product Development",
+      "Software Trainings",
+      "IT Placements",
+      "HR Services",
+      "Tirupati",
+    ],
     alternates: {
       canonical: "/",
+    },
+    openGraph: generateOpenGraph(title, description, "/"),
+    twitter: generateTwitterCard(title, description),
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
   };
 }
@@ -40,9 +76,28 @@ export default async function RootLayout({
 }>) {
   const settings = await getSiteSettings();
 
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: settings.companyName,
+    url: settings.url,
+    email: settings.email,
+    telephone: settings.phone,
+    logo: `${settings.url}/qspire-logo.svg`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: settings.address,
+      addressLocality: "Tirupati",
+      addressRegion: "Andhra Pradesh",
+      postalCode: "517501",
+      addressCountry: "IN",
+    },
+  };
+
   return (
     <html lang="en">
       <body className={`${geist.variable} ${mono.variable} antialiased`}>
+        <JsonLd data={organizationSchema} />
         <PublicShell settings={settings}>{children}</PublicShell>
       </body>
     </html>
