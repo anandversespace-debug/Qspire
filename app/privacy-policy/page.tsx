@@ -4,15 +4,10 @@ import { PolicyPage } from "@/components/sections/PolicyPage";
 
 export const metadata: Metadata = {
   title: POLICY_PAGES.privacy.title,
+  description: POLICY_PAGES.privacy.subtitle,
   alternates: { canonical: POLICY_PAGES.privacy.slug },
 };
 
 export default function PrivacyPolicyPage() {
-  return (
-    <PolicyPage
-      title={POLICY_PAGES.privacy.title}
-      slug={POLICY_PAGES.privacy.slug}
-      body={POLICY_PAGES.privacy.body}
-    />
-  );
+  return <PolicyPage doc={POLICY_PAGES.privacy} />;
 }

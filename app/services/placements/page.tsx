@@ -3,6 +3,7 @@ import { PLACEMENTS_CONTENT } from "@/lib/content/services";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ProcessTimeline } from "@/components/shared/ProcessTimeline";
+import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ResumeApplicationForm } from "@/components/forms/ResumeApplicationForm";
 import { EmployerEnquiryForm } from "@/components/forms/EmployerEnquiryForm";
@@ -80,19 +81,26 @@ export default function PlacementsPage() {
         </div>
       </section>
 
+      <section className="site-section border-b border-[var(--border)] bg-[var(--background)]">
+        <div className="site-container max-w-[820px] space-y-8">
+          <SectionHeading index="03" heading="Frequently Asked Questions" />
+          <FaqAccordion items={PLACEMENTS_CONTENT.faqs} />
+        </div>
+      </section>
+
       <section
         id={PLACEMENTS_CONTENT.candidateRegistration.id}
-        className="site-section border-b border-[var(--border)] bg-[var(--background)] scroll-mt-20"
+        className="site-section border-b border-[var(--border)] bg-[var(--surface)] scroll-mt-20"
       >
         <div className="site-container grid gap-10 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
             <SectionHeading
-              index="03"
+              index="04"
               heading={PLACEMENTS_CONTENT.candidateRegistration.heading}
               description={PLACEMENTS_CONTENT.candidateRegistration.description}
             />
           </div>
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 lg:col-span-7">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-6 sm:p-8 lg:col-span-7">
             <ResumeApplicationForm
               applicationType="candidate"
               submitLabel={PLACEMENTS_CONTENT.candidateRegistration.buttonLabel}
@@ -103,17 +111,17 @@ export default function PlacementsPage() {
 
       <section
         id={PLACEMENTS_CONTENT.employerEnquiry.id}
-        className="site-section bg-[var(--surface)] scroll-mt-20"
+        className="site-section bg-[var(--background)] scroll-mt-20"
       >
         <div className="site-container grid gap-10 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
             <SectionHeading
-              index="04"
+              index="05"
               heading={PLACEMENTS_CONTENT.employerEnquiry.heading}
               description={PLACEMENTS_CONTENT.employerEnquiry.description}
             />
           </div>
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-6 sm:p-8 lg:col-span-7">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 lg:col-span-7">
             <EmployerEnquiryForm
               submitLabel={PLACEMENTS_CONTENT.employerEnquiry.buttonLabel}
             />

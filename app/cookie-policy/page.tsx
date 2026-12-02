@@ -4,15 +4,10 @@ import { PolicyPage } from "@/components/sections/PolicyPage";
 
 export const metadata: Metadata = {
   title: POLICY_PAGES.cookie.title,
+  description: POLICY_PAGES.cookie.subtitle,
   alternates: { canonical: POLICY_PAGES.cookie.slug },
 };
 
 export default function CookiePolicyPage() {
-  return (
-    <PolicyPage
-      title={POLICY_PAGES.cookie.title}
-      slug={POLICY_PAGES.cookie.slug}
-      body={POLICY_PAGES.cookie.body}
-    />
-  );
+  return <PolicyPage doc={POLICY_PAGES.cookie} />;
 }

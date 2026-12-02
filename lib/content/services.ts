@@ -59,12 +59,32 @@ export const PRODUCT_DEVELOPMENT_CONTENT = {
   faqs: [
     {
       question: "How much does a project cost?",
-      answer: "Pricing depends on the scope and requirements.",
+      answer: "Pricing depends on the scope, features, and technical requirements agreed during discovery.",
     },
     {
       question: "Can I request updates to an existing website?",
       answer:
-        "Share its current setup and the changes you need so the team can assess the work.",
+        "Yes. Share its current setup and the changes you need so the team can assess the work.",
+    },
+    {
+      question: "What types of digital products do you build?",
+      answer:
+        "We work on browser-based web applications, corporate websites, mobile apps, custom workflow software, and ongoing maintenance.",
+    },
+    {
+      question: "How does a typical project start?",
+      answer:
+        "Every engagement begins with a requirements discussion to understand your users, daily tasks, and goals, followed by scope definition and design.",
+    },
+    {
+      question: "Do you provide post-delivery maintenance?",
+      answer:
+        "Yes. Content updates, issue resolution, and ongoing maintenance arrangements can be discussed and agreed separately.",
+    },
+    {
+      question: "What details should I share in a project enquiry?",
+      answer:
+        "Share your business name, contact details, project goals, preferred timeline, and estimated budget range using the form below.",
     },
   ],
   enquiry: {
@@ -186,6 +206,31 @@ export const TRAININGS_CONTENT = {
       answer:
         "Fees, batch dates, delivery modes and certification details depend on the program. Contact the team for current information.",
     },
+    {
+      question: "What is the typical duration of the listed courses?",
+      answer:
+        "The eight documented courses (including Data Science, Cloud Computing, Revit Architecture BIM, Construction Management, Medical Terminology and Clinical Research, Healthcare Management, Industrial Automation and Consumer Electronics–VLSI, and Tally with GST) are listed at three to four months each, subject to confirmation.",
+    },
+    {
+      question: "Who can apply for Engineering and Sciences programs?",
+      answer:
+        "Students, graduates, and working professionals interested in building practical skills can register their interest and discuss eligibility with our team.",
+    },
+    {
+      question: "Do trainings include practical exercises or projects?",
+      answer:
+        "Yes. Programs focus on practical learning, guided exercises, and project work where learners actively participate in their own implementation and presentation.",
+    },
+    {
+      question: "Are internships available separately from courses?",
+      answer:
+        "Yes. You can enquire about available internship fields, eligibility, tasks, and mentoring arrangements through the registration form.",
+    },
+    {
+      question: "Does completing a training program guarantee a job?",
+      answer:
+        "No. Training programs focus on skill development and practical readiness; employment is not guaranteed.",
+    },
   ],
   enquiry: {
     heading: "Register Your Interest",
@@ -244,6 +289,28 @@ export const PLACEMENTS_CONTENT = {
     description:
       "Contact the team for current vacancies, eligibility criteria and application instructions. Employment is not guaranteed.",
   },
+  faqs: [
+    {
+      question: "Are jobs or placements guaranteed after registration?",
+      answer:
+        "No. Employment is not guaranteed. Selection depends on employer requirements and candidate performance.",
+    },
+    {
+      question: "What types of roles are covered under Placements?",
+      answer:
+        "We support career preparation across illustrative IT categories (software development, testing, data, technical support) and Non-IT functions (operations, administration, sales, customer service) based on current employer requirements.",
+    },
+    {
+      question: "What resume file formats are accepted?",
+      answer:
+        "You can upload your resume in PDF, DOC, or DOCX format (maximum file size 5 MB).",
+    },
+    {
+      question: "How can employers submit hiring requirements?",
+      answer:
+        "Employers can use the Employer Enquiry form on this page to share open roles, required skills, and hiring timelines.",
+    },
+  ],
   candidateRegistration: {
     id: "candidate-registration",
     heading: "Candidate Registration",
@@ -307,11 +374,26 @@ export const HR_SERVICES_CONTENT = {
   faqs: [
     {
       question: "Can businesses request multiple roles?",
-      answer: "Share your complete hiring plan for assessment.",
+      answer: "Yes. Share your complete hiring plan for assessment.",
     },
     {
       question: "What are the fees?",
-      answer: "Commercial terms depend on the agreed service.",
+      answer: "Commercial terms depend on the agreed service scope.",
+    },
+    {
+      question: "What is the difference between Recruitment and Staffing?",
+      answer:
+        "Recruitment focuses on identifying and shortlisting candidates for your roles, while Staffing addresses permanent, temporary, or project-based workforce requirements depending on business needs and applicable rules.",
+    },
+    {
+      question: "Do you support role definitions and onboarding?",
+      answer:
+        "Yes. Our HR Consulting offering covers hiring plans, role definitions, onboarding, and workforce processes once the scope is agreed.",
+    },
+    {
+      question: "How do we begin an HR Services engagement?",
+      answer:
+        "Submit the Business Enquiry form below with your company name, contact person, role requirements, staffing quantity, and expected timeline.",
     },
   ],
   enquiry: {

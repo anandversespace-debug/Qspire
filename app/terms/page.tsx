@@ -4,15 +4,10 @@ import { PolicyPage } from "@/components/sections/PolicyPage";
 
 export const metadata: Metadata = {
   title: POLICY_PAGES.terms.title,
+  description: POLICY_PAGES.terms.subtitle,
   alternates: { canonical: POLICY_PAGES.terms.slug },
 };
 
 export default function TermsPage() {
-  return (
-    <PolicyPage
-      title={POLICY_PAGES.terms.title}
-      slug={POLICY_PAGES.terms.slug}
-      body={POLICY_PAGES.terms.body}
-    />
-  );
+  return <PolicyPage doc={POLICY_PAGES.terms} />;
 }

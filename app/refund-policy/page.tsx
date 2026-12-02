@@ -4,15 +4,10 @@ import { PolicyPage } from "@/components/sections/PolicyPage";
 
 export const metadata: Metadata = {
   title: POLICY_PAGES.refund.title,
+  description: POLICY_PAGES.refund.subtitle,
   alternates: { canonical: POLICY_PAGES.refund.slug },
 };
 
 export default function RefundPolicyPage() {
-  return (
-    <PolicyPage
-      title={POLICY_PAGES.refund.title}
-      slug={POLICY_PAGES.refund.slug}
-      body={POLICY_PAGES.refund.body}
-    />
-  );
+  return <PolicyPage doc={POLICY_PAGES.refund} />;
 }
