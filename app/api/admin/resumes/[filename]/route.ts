@@ -34,7 +34,7 @@ export async function GET(
       status: 200,
       headers: {
         "Content-Type": s3Object.contentType || "application/octet-stream",
-        "Content-Disposition": `attachment; filename="${baseName}"`,
+        "Content-Disposition": `inline; filename="${baseName}"`,
       },
     });
   } catch (err) {

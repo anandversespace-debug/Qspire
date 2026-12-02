@@ -82,6 +82,8 @@ export function SubmissionsManager({
                 <Button asChild variant="secondary" size="sm">
                   <a
                     href={`/api/admin/resumes/${encodeURIComponent(item.resumeFile.s3Key)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
