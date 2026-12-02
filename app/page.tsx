@@ -46,35 +46,6 @@ export default function HomePage() {
                 </Button>
               </div>
             </Reveal>
-
-            <Reveal immediate delay={0.12} className="lg:col-span-4">
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-5">
-                <span className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--primary)]">
-                  Four Core Verticals
-                </span>
-                <ul className="space-y-3.5 text-sm">
-                  {HOME_CONTENT.servicesSection.items.map((svc) => (
-                    <li key={svc.title} className="flex items-start gap-3">
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--secondary)]"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <Link
-                          href={svc.href}
-                          className="font-semibold text-[var(--foreground)] hover:text-[var(--primary)] hover:underline"
-                        >
-                          {svc.title}
-                        </Link>
-                        <p className="text-xs text-[var(--muted-foreground)]">
-                          {svc.offerings.join(" · ")}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
           </div>
         </div>
       </section>
