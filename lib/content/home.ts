@@ -19,6 +19,8 @@ export const HOME_CONTENT = {
         offerings: ["Web Applications", "Websites", "Mobile Apps", "Custom Software", "Maintenance"],
         ctaLabel: "Explore Product Development",
         href: "/services/product-development",
+        imageSrc: "/services/product-development.jpg",
+        imageAlt: "Qspire Product Development services",
       },
       {
         title: "Trainings",
@@ -27,6 +29,8 @@ export const HOME_CONTENT = {
         offerings: ["Engineering", "Sciences", "Courses", "Internships", "Projects"],
         ctaLabel: "Explore Trainings",
         href: "/services/trainings",
+        imageSrc: "/services/training.png",
+        imageAlt: "Qspire Trainings programs",
       },
       {
         title: "Placements",
@@ -35,6 +39,8 @@ export const HOME_CONTENT = {
         offerings: ["IT", "Non-IT", "Candidate Registration", "Employer Enquiry"],
         ctaLabel: "Explore Placements",
         href: "/services/placements",
+        imageSrc: "/services/placements.jpg",
+        imageAlt: "Qspire Placements support",
       },
       {
         title: "HR Services",
@@ -43,6 +49,8 @@ export const HOME_CONTENT = {
         offerings: ["Recruitment", "Staffing", "HR Consulting"],
         ctaLabel: "Explore HR Services",
         href: "/services/hr-services",
+        imageSrc: "/services/hr.png",
+        imageAlt: "Qspire HR Services",
       },
     ],
   },

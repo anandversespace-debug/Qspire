@@ -1,22 +1,24 @@
 import Link from "next/link";
-import { ArrowRight, Code2, GraduationCap, Briefcase, Users, CheckCircle2 } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { HOME_CONTENT } from "@/lib/content/home";
+import { getLeadershipMembers, getPageContent } from "@/lib/cms/store";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ProcessTimeline } from "@/components/shared/ProcessTimeline";
+import { ImagePlaceholder } from "@/components/shared/ImagePlaceholder";
 import { Reveal } from "@/components/shared/Reveal";
 import { ConsultationForm } from "@/components/forms/ConsultationForm";
 
-const SERVICE_ICONS = {
-  "Product Development": Code2,
-  Trainings: GraduationCap,
-  Placements: Briefcase,
-  "HR Services": Users,
-} as const;
+export const dynamic = "force-dynamic";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [cmsContent, leadershipMembers] = await Promise.all([
+    getPageContent(),
+    getLeadershipMembers(),
+  ]);
+
   return (
     <>
       {/* Hero */}
@@ -25,13 +27,13 @@ export default function HomePage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <Reveal immediate className="space-y-6 lg:col-span-8">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-[var(--brand-accent-text)]">
-                {HOME_CONTENT.hero.eyebrow}
+                {cmsContent.homeHeroEyebrow}
               </p>
               <h1 className="display-heading text-[var(--foreground)]">
-                {HOME_CONTENT.hero.heading}
+                {cmsContent.homeHeroHeading}
               </h1>
               <p className="max-w-[720px] text-base text-[var(--muted-foreground)] sm:text-lg">
-                {HOME_CONTENT.hero.description}
+                {cmsContent.homeHeroDescription}
               </p>
               <div className="flex flex-wrap gap-4 pt-2">
                 <Button asChild size="lg">
@@ -59,41 +61,38 @@ export default function HomePage() {
             description={HOME_CONTENT.servicesSection.subtitle}
           />
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {HOME_CONTENT.servicesSection.items.map((service, idx) => {
-              const Icon =
-                SERVICE_ICONS[service.title as keyof typeof SERVICE_ICONS] ?? Code2;
-              return (
-                <Reveal key={service.title} delay={idx * 0.05}>
-                  <Card interactive className="flex h-full flex-col justify-between">
-                    <CardHeader>
-                      <div className="mb-2 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[var(--surface-accent)] text-[var(--primary)]">
-                        <Icon className="h-6 w-6" aria-hidden="true" />
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {HOME_CONTENT.servicesSection.items.map((service, idx) => (
+              <Reveal key={service.title} delay={idx * 0.05}>
+                <Link
+                  href={service.href}
+                  className="group block h-full rounded-xl focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--ring)]"
+                >
+                  <Card interactive className="h-full overflow-hidden">
+                    <div className="p-3 pb-0">
+                      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                        <Image
+                          src={service.imageSrc}
+                          alt={service.imageAlt}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
                       </div>
-                      <CardTitle>{service.title}</CardTitle>
-                      <CardDescription>{service.description}</CardDescription>
+                    </div>
+                    <CardHeader className="flex-row items-center justify-between gap-2 space-y-0 p-4 sm:p-4 lg:p-5">
+                      <CardTitle className="text-base font-semibold text-[var(--foreground)] transition-colors group-hover:text-[var(--primary)]">
+                        {service.title}
+                      </CardTitle>
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 text-[var(--primary)] transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </CardHeader>
-                    <CardContent className="space-y-6">
-                      <div className="flex flex-wrap gap-2">
-                        {service.offerings.map((offering) => (
-                          <Badge key={offering} variant="default">
-                            {offering}
-                          </Badge>
-                        ))}
-                      </div>
-                      <div>
-                        <Button asChild variant="link">
-                          <Link href={service.href} className="inline-flex items-center gap-1.5">
-                            <span>{service.ctaLabel}</span>
-                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                          </Link>
-                        </Button>
-                      </div>
-                    </CardContent>
                   </Card>
-                </Reveal>
-              );
-            })}
+                </Link>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -143,17 +142,55 @@ export default function HomePage() {
       {/* Meet Our Leadership */}
       <section className="site-section bg-[var(--surface)] border-b border-[var(--border)]">
         <div className="site-container">
-          <Reveal className="flex flex-col justify-between gap-8 rounded-xl border border-[var(--border)] bg-[var(--background)] p-8 sm:p-10 lg:flex-row lg:items-center">
-            <SectionHeading
-              index={HOME_CONTENT.leadership.index}
-              heading={HOME_CONTENT.leadership.heading}
-              description={HOME_CONTENT.leadership.description}
-            />
-            <Button asChild variant="primary" className="shrink-0 self-start lg:self-auto">
-              <Link href={HOME_CONTENT.leadership.href}>
-                {HOME_CONTENT.leadership.ctaLabel}
-              </Link>
-            </Button>
+          <Reveal className="grid items-center gap-8 rounded-xl border border-[var(--border)] bg-[var(--background)] p-6 sm:p-10 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-6">
+              <SectionHeading
+                index={HOME_CONTENT.leadership.index}
+                heading={HOME_CONTENT.leadership.heading}
+                description={HOME_CONTENT.leadership.description}
+              />
+              <Button asChild variant="primary">
+                <Link href={HOME_CONTENT.leadership.href}>
+                  {HOME_CONTENT.leadership.ctaLabel}
+                </Link>
+              </Button>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:col-span-6">
+              {leadershipMembers.map((director) => {
+                const portraitSrc = director.imageKey
+                  ? `/api/media/${encodeURIComponent(director.imageKey)}`
+                  : director.imageUrl;
+                return (
+                  <div key={director.id} className="space-y-2.5">
+                    {portraitSrc ? (
+                      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={portraitSrc}
+                          alt={director.name}
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </div>
+                    ) : (
+                      <ImagePlaceholder
+                        label={director.name}
+                        hint="4:5 Portrait"
+                        aspectRatio="4/5"
+                        variant="portrait"
+                      />
+                    )}
+                    <div>
+                      <p className="text-sm font-semibold text-[var(--foreground)]">
+                        {director.name}
+                      </p>
+                      <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--brand-accent-text)]">
+                        {director.role}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </Reveal>
         </div>
       </section>

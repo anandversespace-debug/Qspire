@@ -1,29 +1,36 @@
 import { NextResponse } from "next/server";
 import { enquiryUnionSchema } from "@/lib/validations/forms";
+import { addSubmission } from "@/lib/cms/store";
+import { ApiError, handleApiError, parseJsonBody } from "@/lib/api/errors";
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const body = await parseJsonBody(request);
     const parsed = enquiryUnionSchema.safeParse(body);
 
     if (!parsed.success) {
-      return NextResponse.json(
-        {
-          ok: false,
-          message: "Please check the highlighted fields and try again.",
-          errors: parsed.error.flatten().fieldErrors,
-        },
-        { status: 400 }
+      throw new ApiError(
+        400,
+        "Please check the highlighted fields and try again.",
+        parsed.error.flatten().fieldErrors
       );
     }
 
     if (parsed.data.honeypot) {
-      // Silently reject automated spam without revealing detection
       return NextResponse.json({ ok: true, message: "Enquiry received." }, { status: 200 });
     }
 
-    // Integration point: forward validated enquiry to approved company email/CRM service.
-    // Never log sensitive PII in production logs.
+    const { formType, ...rest } = parsed.data;
+    const cleanData: Record<string, string | boolean> = {};
+    for (const [k, v] of Object.entries(rest)) {
+      if (k !== "honeypot") cleanData[k] = v;
+    }
+
+    await addSubmission({
+      formType,
+      data: cleanData,
+    });
+
     return NextResponse.json(
       {
         ok: true,
@@ -32,13 +39,7 @@ export async function POST(request: Request) {
       },
       { status: 200 }
     );
-  } catch {
-    return NextResponse.json(
-      {
-        ok: false,
-        message: "Unable to process your request right now. Please try again later.",
-      },
-      { status: 500 }
-    );
+  } catch (err) {
+    return handleApiError(err, "POST /api/enquiry");
   }
 }

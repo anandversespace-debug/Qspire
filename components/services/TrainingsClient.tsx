@@ -30,7 +30,7 @@ export function TrainingsCoursesAndForm() {
             heading="Courses"
             description={TRAININGS_CONTENT.coursesNote}
           />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {TRAININGS_CONTENT.courses.map((course) => (
               <Card key={course.title} interactive className="flex flex-col justify-between">
                 <CardHeader>

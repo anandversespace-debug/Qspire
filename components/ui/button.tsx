@@ -18,7 +18,7 @@ const buttonVariants = cva(
           "bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:bg-[#e79e65]",
         ghost:
           "bg-transparent text-[var(--foreground)] hover:bg-[var(--surface-accent)] hover:text-[var(--primary)]",
-        link: "min-h-11 px-1 py-2 text-[var(--primary)] underline-offset-4 hover:underline focus-visible:underline",
+        link: "min-h-11 whitespace-normal text-left px-1 py-2 text-[var(--primary)] underline-offset-4 hover:underline focus-visible:underline",
         darkOutline:
           "border border-white/50 bg-transparent text-white hover:bg-white/10 hover:border-white/75",
       },

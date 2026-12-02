@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CAREERS_CONTENT } from "@/lib/content/pages";
+import { getPageContent } from "@/lib/cms/store";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,7 +13,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/careers" },
 };
 
-export default function CareersPage() {
+export const dynamic = "force-dynamic";
+
+export default async function CareersPage() {
+  const cmsContent = await getPageContent();
+
   return (
     <>
       <section className="border-b border-[var(--border)] bg-[var(--surface)]">
@@ -38,7 +43,7 @@ export default function CareersPage() {
           <Card className="max-w-[720px] bg-[var(--surface)]">
             <CardHeader>
               <CardTitle className="text-lg">Confirmed Vacancies</CardTitle>
-              <CardDescription>{CAREERS_CONTENT.openings.description}</CardDescription>
+              <CardDescription>{cmsContent.careersOpeningsNotice}</CardDescription>
             </CardHeader>
           </Card>
         </div>

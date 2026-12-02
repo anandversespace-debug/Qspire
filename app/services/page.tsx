@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { HOME_CONTENT } from "@/lib/content/home";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
@@ -42,11 +43,24 @@ export default function ServicesOverviewPage() {
       <section className="site-section bg-[var(--background)]">
         <div className="site-container grid gap-6 md:grid-cols-2">
           {HOME_CONTENT.servicesSection.items.map((service) => (
-            <Card key={service.title} interactive className="flex flex-col justify-between">
-              <CardHeader>
-                <CardTitle>{service.title}</CardTitle>
-                <CardDescription>{service.description}</CardDescription>
-              </CardHeader>
+            <Card key={service.title} interactive className="flex flex-col justify-between overflow-hidden">
+              <div>
+                <div className="px-5 pt-5 sm:px-6 sm:pt-6">
+                  <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                    <Image
+                      src={service.imageSrc}
+                      alt={service.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+                <CardHeader>
+                  <CardTitle>{service.title}</CardTitle>
+                  <CardDescription>{service.description}</CardDescription>
+                </CardHeader>
+              </div>
               <CardContent className="space-y-6">
                 <div className="flex flex-wrap gap-2">
                   {service.offerings.map((offering) => (

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { CONTACT_CONTENT } from "@/lib/content/pages";
-import { CONTACT_DETAILS } from "@/lib/content/site";
+import { getSiteSettings } from "@/lib/cms/store";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ConsultationForm } from "@/components/forms/ConsultationForm";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -14,7 +16,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const settings = await getSiteSettings();
+
   return (
     <>
       <section className="border-b border-[var(--border)] bg-[var(--surface)]">
@@ -49,10 +53,10 @@ export default function ContactPage() {
                   <div>
                     <p className="font-medium text-[var(--foreground)]">Email</p>
                     <a
-                      href={`mailto:${CONTACT_DETAILS.email}`}
+                      href={`mailto:${settings.email}`}
                       className="text-[var(--primary)] hover:underline"
                     >
-                      {CONTACT_DETAILS.email}
+                      {settings.email}
                     </a>
                   </div>
                 </div>
@@ -62,10 +66,10 @@ export default function ContactPage() {
                   <div>
                     <p className="font-medium text-[var(--foreground)]">Phone</p>
                     <a
-                      href={CONTACT_DETAILS.phoneHref}
+                      href={settings.phoneHref}
                       className="text-[var(--primary)] hover:underline"
                     >
-                      {CONTACT_DETAILS.phone}
+                      {settings.phone}
                     </a>
                   </div>
                 </div>
@@ -75,7 +79,7 @@ export default function ContactPage() {
                   <div>
                     <p className="font-medium text-[var(--foreground)]">Address</p>
                     <p className="text-[var(--muted-foreground)] leading-relaxed">
-                      {CONTACT_DETAILS.address}
+                      {settings.address}
                     </p>
                   </div>
                 </div>

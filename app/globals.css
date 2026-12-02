@@ -106,10 +106,11 @@ p {
 }
 
 .display-heading {
-  font-size: clamp(40px, 5.5vw, 72px);
+  font-size: clamp(32px, 5.5vw, 72px);
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 1.08;
+  overflow-wrap: break-word;
 }
 
 :focus-visible {

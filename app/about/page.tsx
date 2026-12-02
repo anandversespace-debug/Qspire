@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ABOUT_CONTENT } from "@/lib/content/about";
+import { getLeadershipMembers, getPageContent } from "@/lib/cms/store";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { ImagePlaceholder } from "@/components/shared/ImagePlaceholder";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Reveal } from "@/components/shared/Reveal";
@@ -14,7 +16,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-export default function AboutPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AboutPage() {
+  const [cmsContent, leadershipMembers] = await Promise.all([
+    getPageContent(),
+    getLeadershipMembers(),
+  ]);
+
   return (
     <>
       <section className="border-b border-[var(--border)] bg-[var(--surface)]">
@@ -40,7 +49,7 @@ export default function AboutPage() {
             <SectionHeading
               index={ABOUT_CONTENT.whoWeAre.index}
               heading={ABOUT_CONTENT.whoWeAre.heading}
-              description={ABOUT_CONTENT.whoWeAre.description}
+              description={cmsContent.aboutWhoWeAre}
             />
           </Reveal>
 
@@ -55,7 +64,7 @@ export default function AboutPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-base text-[var(--muted-foreground)]">
-                    {ABOUT_CONTENT.visionMission.vision.description}
+                    {cmsContent.aboutVision}
                   </p>
                 </CardContent>
               </Card>
@@ -71,7 +80,7 @@ export default function AboutPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-base text-[var(--muted-foreground)]">
-                    {ABOUT_CONTENT.visionMission.mission.description}
+                    {cmsContent.aboutMission}
                   </p>
                 </CardContent>
               </Card>
@@ -87,19 +96,45 @@ export default function AboutPage() {
             heading={ABOUT_CONTENT.leadership.heading}
           />
           <div className="grid gap-6 md:grid-cols-2">
-            {ABOUT_CONTENT.leadership.directors.map((director, idx) => (
-              <Reveal key={director.name} delay={idx * 0.08}>
-                <Card className="h-full">
-                  <CardHeader>
-                    <span className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--brand-accent-text)]">
-                      {director.role}
-                    </span>
-                    <CardTitle>{director.name}</CardTitle>
-                    <CardDescription className="pt-2">{director.bio}</CardDescription>
-                  </CardHeader>
-                </Card>
-              </Reveal>
-            ))}
+            {leadershipMembers.map((director, idx) => {
+              const portraitSrc = director.imageKey
+                ? `/api/media/${encodeURIComponent(director.imageKey)}`
+                : director.imageUrl;
+              return (
+                <Reveal key={director.id} delay={idx * 0.08}>
+                  <Card className="h-full overflow-hidden">
+                    <div className="grid gap-6 p-5 lg:grid-cols-12 sm:p-6 lg:p-7">
+                      <div className="lg:col-span-5">
+                        {portraitSrc ? (
+                          <div className="aspect-[4/5] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={portraitSrc}
+                              alt={director.name}
+                              className="h-full w-full object-cover object-top"
+                            />
+                          </div>
+                        ) : (
+                          <ImagePlaceholder
+                            label={director.name}
+                            hint="4:5 Portrait"
+                            aspectRatio="4/5"
+                            variant="portrait"
+                          />
+                        )}
+                      </div>
+                      <div className="flex flex-col justify-center space-y-2 lg:col-span-7">
+                        <span className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--brand-accent-text)]">
+                          {director.role}
+                        </span>
+                        <CardTitle>{director.name}</CardTitle>
+                        <CardDescription className="pt-1">{director.bio}</CardDescription>
+                      </div>
+                    </div>
+                  </Card>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

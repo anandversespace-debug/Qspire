@@ -1,8 +1,15 @@
 import type { MetadataRoute } from "next";
-import { SITE_META } from "@/lib/content/site";
+import { getBlogPosts, getSiteSettings } from "@/lib/cms/store";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [settings, posts] = await Promise.all([
+    getSiteSettings(),
+    getBlogPosts(true),
+  ]);
+
+  const staticRoutes = [
     "",
     "/about",
     "/services",
@@ -12,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/hr-services",
     "/careers",
     "/contact",
+    "/blog",
     "/resources",
     "/privacy-policy",
     "/terms",
@@ -19,10 +27,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/cookie-policy",
   ];
 
-  return routes.map((route) => ({
-    url: `${SITE_META.url}${route}`,
+  const baseEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
+    url: `${settings.url}${route}`,
     lastModified: new Date(),
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : route.startsWith("/services") ? 0.8 : 0.7,
   }));
+
+  const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${settings.url}/blog/${post.slug}`,
+    lastModified: new Date(post.updatedAt || post.publishedAt),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...baseEntries, ...blogEntries];
 }

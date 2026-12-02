@@ -1,16 +1,25 @@
 import { NextResponse } from "next/server";
 import path from "path";
-import { mkdir, writeFile } from "fs/promises";
 import {
   ALLOWED_RESUME_EXTENSIONS,
   ALLOWED_RESUME_MIME_TYPES,
   MAX_RESUME_BYTES,
   candidateApplicationSchema,
 } from "@/lib/validations/forms";
+import { addSubmission } from "@/lib/cms/store";
+import { deleteResumeFromS3, uploadResumeToS3 } from "@/lib/storage/s3";
+import { ApiError, handleApiError } from "@/lib/api/errors";
 
 export async function POST(request: Request) {
+  let uploadedS3Key: string | null = null;
+
   try {
-    const formData = await request.formData();
+    let formData: FormData;
+    try {
+      formData = await request.formData();
+    } catch {
+      throw new ApiError(400, "Invalid multipart form submission.");
+    }
 
     const honeypot = String(formData.get("honeypot") ?? "");
     if (honeypot) {
@@ -32,29 +41,20 @@ export async function POST(request: Request) {
 
     const parsed = candidateApplicationSchema.safeParse(payload);
     if (!parsed.success) {
-      return NextResponse.json(
-        {
-          ok: false,
-          message: "Please check the highlighted fields and try again.",
-          errors: parsed.error.flatten().fieldErrors,
-        },
-        { status: 400 }
+      throw new ApiError(
+        400,
+        "Please check the highlighted fields and try again.",
+        parsed.error.flatten().fieldErrors
       );
     }
 
     const file = formData.get("resume");
     if (!(file instanceof File) || file.size === 0) {
-      return NextResponse.json(
-        { ok: false, message: "Please attach your resume (PDF, DOC, or DOCX, max 5 MB)." },
-        { status: 400 }
-      );
+      throw new ApiError(400, "Please attach your resume (PDF, DOC, or DOCX, max 5 MB).");
     }
 
     if (file.size > MAX_RESUME_BYTES) {
-      return NextResponse.json(
-        { ok: false, message: "Resume file size must be 5 MB or less." },
-        { status: 400 }
-      );
+      throw new ApiError(400, "Resume file size must be 5 MB or less.");
     }
 
     const ext = path.extname(file.name).toLowerCase();
@@ -63,18 +63,45 @@ export async function POST(request: Request) {
       !file.type || (ALLOWED_RESUME_MIME_TYPES as readonly string[]).includes(file.type);
 
     if (!isAllowedExt || !isAllowedMime) {
-      return NextResponse.json(
-        { ok: false, message: "Only PDF, DOC, and DOCX resume files are accepted." },
-        { status: 400 }
-      );
+      throw new ApiError(400, "Only PDF, DOC, and DOCX resume files are accepted.");
     }
 
-    // Store in private non-public directory; swap with private object storage (S3/R2/Blob) in production.
-    const storageDir = path.join(process.cwd(), "storage", "resumes");
-    await mkdir(storageDir, { recursive: true });
-    const safeFilename = `${Date.now()}-${crypto.randomUUID()}${ext}`;
+    const s3Key = `resumes/${Date.now()}-${crypto.randomUUID()}${ext}`;
     const buffer = Buffer.from(await file.arrayBuffer());
-    await writeFile(path.join(storageDir, safeFilename), buffer);
+    const contentType =
+      file.type ||
+      (ext === ".pdf"
+        ? "application/pdf"
+        : ext === ".docx"
+        ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        : "application/msword");
+
+    await uploadResumeToS3({
+      key: s3Key,
+      body: buffer,
+      contentType,
+    });
+    uploadedS3Key = s3Key;
+
+    const { applicationType, ...rest } = parsed.data;
+    await addSubmission({
+      formType: applicationType,
+      data: {
+        fullName: rest.fullName,
+        email: rest.email,
+        phone: rest.phone,
+        educationOrRole: rest.educationOrRole,
+        skills: rest.skills,
+        experience: rest.experience,
+        preferredLocation: rest.preferredLocation,
+        consent: rest.consent,
+      },
+      resumeFile: {
+        s3Key,
+        originalName: file.name,
+        sizeBytes: file.size,
+      },
+    });
 
     return NextResponse.json(
       {
@@ -84,13 +111,15 @@ export async function POST(request: Request) {
       },
       { status: 200 }
     );
-  } catch {
-    return NextResponse.json(
-      {
-        ok: false,
-        message: "Unable to submit your application right now. Please try again later.",
-      },
-      { status: 500 }
-    );
+  } catch (err) {
+    // Clean up orphaned S3 object if DB save failed after S3 upload succeeded
+    if (uploadedS3Key) {
+      try {
+        await deleteResumeFromS3(uploadedS3Key);
+      } catch {
+        // Ignore cleanup failure
+      }
+    }
+    return handleApiError(err, "POST /api/application");
   }
 }

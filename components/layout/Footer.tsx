@@ -2,14 +2,13 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { QspireLogo } from "@/components/shared/QspireLogo";
 import {
-  CONTACT_DETAILS,
   FOOTER_QUICK_LINKS,
   FOOTER_SUPPORT_LINKS,
   SERVICES_DROPDOWN,
-  SITE_META,
 } from "@/lib/content/site";
+import type { SiteSettingsData } from "@/lib/cms/store";
 
-export function Footer() {
+export function Footer({ settings }: { settings: SiteSettingsData }) {
   return (
     <footer className="brand-dark border-t border-white/10">
       <div className="site-container py-10 sm:py-12">
@@ -18,10 +17,10 @@ export function Footer() {
           <div className="space-y-4 lg:col-span-4">
             <QspireLogo variant="dark" />
             <p className="max-w-sm text-sm leading-relaxed text-white/80">
-              {SITE_META.footerTagline}
+              {settings.footerTagline}
             </p>
             <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#f0b98c]">
-              {SITE_META.tagline}
+              {settings.tagline}
             </p>
           </div>
 
@@ -75,24 +74,24 @@ export function Footer() {
                 <li className="flex items-center gap-2.5">
                   <Mail className="h-4 w-4 shrink-0 text-[#f0b98c]" aria-hidden="true" />
                   <a
-                    href={`mailto:${CONTACT_DETAILS.email}`}
+                    href={`mailto:${settings.email}`}
                     className="inline-flex min-h-11 items-center break-all transition-colors hover:text-white hover:underline"
                   >
-                    {CONTACT_DETAILS.email}
+                    {settings.email}
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 shrink-0 text-[#f0b98c]" aria-hidden="true" />
                   <a
-                    href={CONTACT_DETAILS.phoneHref}
+                    href={settings.phoneHref}
                     className="inline-flex min-h-11 items-center transition-colors hover:text-white hover:underline"
                   >
-                    {CONTACT_DETAILS.phone}
+                    {settings.phone}
                   </a>
                 </li>
                 <li className="flex items-start gap-2.5 pt-1">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#f0b98c]" aria-hidden="true" />
-                  <span className="leading-relaxed">{CONTACT_DETAILS.address}</span>
+                  <span className="leading-relaxed">{settings.address}</span>
                 </li>
               </ul>
             </div>
@@ -102,7 +101,7 @@ export function Footer() {
         {/* Support / Legal Row */}
         <div className="mt-8 flex flex-col gap-4 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-white/80">
-            &copy; {new Date().getFullYear()} {SITE_META.copyright}
+            &copy; {new Date().getFullYear()} {settings.copyright}
           </p>
           <nav aria-label="Support and Policy Links">
             <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-white/85">
