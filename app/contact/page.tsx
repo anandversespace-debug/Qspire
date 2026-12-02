@@ -1,0 +1,105 @@
+import type { Metadata } from "next";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { CONTACT_CONTENT } from "@/lib/content/pages";
+import { CONTACT_DETAILS } from "@/lib/content/site";
+import { Breadcrumb } from "@/components/shared/Breadcrumb";
+import { SectionHeading } from "@/components/shared/SectionHeading";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ConsultationForm } from "@/components/forms/ConsultationForm";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Contact Qspire Techno Solutions Pvt. Ltd. in Tirupati for Product Development, Trainings, Placements and HR Services enquiries.",
+  alternates: { canonical: "/contact" },
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <section className="border-b border-[var(--border)] bg-[var(--surface)]">
+        <div className="site-container py-14 sm:py-16 lg:py-20">
+          <Breadcrumb items={CONTACT_CONTENT.breadcrumb} />
+          <div className="max-w-[780px] space-y-4">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-[var(--brand-accent-text)]">
+              {CONTACT_CONTENT.hero.eyebrow}
+            </p>
+            <h1 className="text-[36px] font-semibold leading-[1.12] tracking-[-0.04em] text-[var(--foreground)] sm:text-[48px] lg:text-[56px]">
+              {CONTACT_CONTENT.hero.heading}
+            </h1>
+            <p className="text-base text-[var(--muted-foreground)] sm:text-lg">
+              {CONTACT_CONTENT.hero.description}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="site-section bg-[var(--background)]">
+        <div className="site-container grid gap-10 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-5">
+            <SectionHeading index="01" heading="Contact Details" />
+
+            <Card className="bg-[var(--surface)]">
+              <CardHeader>
+                <CardTitle className="text-lg">Reach Our Team</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-5 text-sm">
+                <div className="flex items-start gap-3">
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[var(--primary)]" aria-hidden="true" />
+                  <div>
+                    <p className="font-medium text-[var(--foreground)]">Email</p>
+                    <a
+                      href={`mailto:${CONTACT_DETAILS.email}`}
+                      className="text-[var(--primary)] hover:underline"
+                    >
+                      {CONTACT_DETAILS.email}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[var(--primary)]" aria-hidden="true" />
+                  <div>
+                    <p className="font-medium text-[var(--foreground)]">Phone</p>
+                    <a
+                      href={CONTACT_DETAILS.phoneHref}
+                      className="text-[var(--primary)] hover:underline"
+                    >
+                      {CONTACT_DETAILS.phone}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[var(--primary)]" aria-hidden="true" />
+                  <div>
+                    <p className="font-medium text-[var(--foreground)]">Address</p>
+                    <p className="text-[var(--muted-foreground)] leading-relaxed">
+                      {CONTACT_DETAILS.address}
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-6">
+              <SectionHeading
+                index="02"
+                heading={CONTACT_CONTENT.form.heading}
+                description={CONTACT_CONTENT.form.description}
+              />
+              <ConsultationForm
+                submitLabel={CONTACT_CONTENT.form.buttonLabel}
+                includeGeneralOption
+                showMessageField
+                defaultService="General Enquiry"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

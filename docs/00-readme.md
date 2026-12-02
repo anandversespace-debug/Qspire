@@ -1,0 +1,3 @@
+# Qspire Techno Solutions — Website Content
+This content pack covers the complete public website, structured around five main navigation items (`Home | About | Services | Careers | Contact`) with four primary service categories under the **Services** dropdown: **Product Development**, **Trainings**, **Placements**, and **HR Services**. **Resources** and **Policies** are accessible from the footer. Study abroad and visa services are excluded.
+Existing company facts and course names are based on https://qspiretechno.com/. Expanded service descriptions are proposed copy for the redesigned website. Management must confirm new capabilities, policies, fees and availability before publishing.
