@@ -13,7 +13,7 @@ export interface ServiceDropdownCategory {
 
 export const SITE_META = {
   companyName: "Qspire Techno Solutions Pvt. Ltd.",
-  shortName: "Qspire",
+  shortName: "QSpire Techno",
   tagline: "Empowering Skills. Enriching Careers.",
   footerTagline:
     "Qspire Techno Solutions Pvt. Ltd. — Connecting technology, learning and career opportunities.",
@@ -51,10 +51,10 @@ export const SERVICES_DROPDOWN: ServiceDropdownCategory[] = [
     slug: "placements",
     href: "/services/placements",
     description:
-      "Career guidance, IT and non-IT opportunities, placement abroad, candidate registration and employer enquiry.",
+      "Career guidance, IT Jobs and Non-IT Jobs, placement abroad, candidate registration and employer enquiry.",
     subItems: [
-      { label: "IT", href: "/services/placements/it" },
-      { label: "Non-IT", href: "/services/placements/non-it" },
+      { label: "IT Jobs", href: "/services/placements/it" },
+      { label: "Non-IT Jobs", href: "/services/placements/non-it" },
       { label: "Career Guidance", href: "/services/placements/career-guidance" },
       { label: "Placement Abroad", href: "/services/placements/placement-abroad" },
       { label: "Candidate Registration", href: "/services/placements/candidate-registration" },

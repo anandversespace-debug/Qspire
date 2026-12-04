@@ -19,7 +19,7 @@ export function QspireLogo({
   return (
     <Link
       href="/"
-      aria-label="Qspire Techno Solutions — Home"
+      aria-label="QSpire Techno — Home"
       className={cn(
         "inline-flex w-fit max-w-full shrink-0 items-center",
         "rounded-md focus-visible:outline-2",
@@ -33,14 +33,14 @@ export function QspireLogo({
           "relative flex items-center justify-center",
           "max-w-full overflow-hidden",
           isFooter
-            ? "w-[240px] sm:w-[320px]"
-            : "w-[175px] sm:w-[235px] lg:w-[290px]",
+            ? "w-[280px] sm:w-[360px]"
+            : "w-[200px] sm:w-[270px] lg:w-[340px]",
           isDark && "rounded-md bg-white px-3 py-2"
         )}
       >
         <Image
           src="/qspire-logo.png"
-          alt="Qspire Techno Solutions"
+          alt="QSpire Techno"
           width={1407}
           height={438}
           priority={!isFooter}

@@ -31,7 +31,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-xs">
-      <div className="site-container flex min-h-[72px] items-center justify-between gap-4 py-2 md:min-h-[84px] lg:min-h-24">
+      <div className="site-container flex min-h-[84px] items-center justify-between gap-4 py-2 md:min-h-[96px] lg:min-h-[112px]">
         <QspireLogo />
 
         {/* Desktop Navigation */}

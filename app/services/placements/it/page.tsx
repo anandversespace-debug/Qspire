@@ -4,9 +4,9 @@ import { buildPageMetadata } from "@/lib/seo";
 import { ServiceDetailView } from "@/components/services/ServiceDetailView";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "IT Placements",
+  title: "IT Jobs",
   description:
-    "Explore IT career paths in software development, testing, data and technical support at Qspire.",
+    "Explore IT Jobs in software development, testing, data and technical support at Qspire.",
   path: "/services/placements/it",
 });
 
@@ -15,7 +15,7 @@ export default function PlacementsItPage() {
 
   return (
     <ServiceDetailView
-      title={`${category.title} Career Paths`}
+      title={category.title}
       description={category.description}
       extendedDescription={category.extendedDescription}
       highlights={category.highlights}

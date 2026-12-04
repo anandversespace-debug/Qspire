@@ -35,7 +35,7 @@ export async function GET() {
     "",
     "## Service Verticals",
     `- [Trainings](${baseUrl}/services/trainings): Engineering and Sciences learning tracks, structured courses, on-job training, skill-based courses, and apprenticeships.`,
-    `- [Placements](${baseUrl}/services/placements): IT and Non-IT career preparation, career guidance, placement abroad, candidate registration, and employer enquiries (employment is not guaranteed).`,
+    `- [Placements](${baseUrl}/services/placements): IT Jobs and Non-IT Jobs career preparation, career guidance, placement abroad, candidate registration, and employer enquiries (employment is not guaranteed).`,
     `- [HR Services](${baseUrl}/services/hr-services): Recruitment, Staffing, and Payroll.`,
     `- [Product Development](${baseUrl}/services/product-development): Web Applications, Websites, Mobile Apps, Custom Software, and Maintenance.`,
     "",

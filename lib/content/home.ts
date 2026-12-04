@@ -25,8 +25,8 @@ export const HOME_CONTENT = {
       {
         title: "Placements",
         description:
-          "Prepare for your next career opportunity across IT and non-IT roles, with career guidance, placement abroad support, candidate registration and employer enquiry.",
-        offerings: ["IT", "Non-IT", "Career Guidance", "Placement Abroad", "Candidate Registration"],
+          "Prepare for your next career opportunity across IT Jobs and Non-IT Jobs, with career guidance, placement abroad support, candidate registration and employer enquiry.",
+        offerings: ["IT Jobs", "Non-IT Jobs", "Career Guidance", "Placement Abroad", "Candidate Registration"],
         ctaLabel: "Explore Placements",
         href: "/services/placements",
         imageSrc: "/services/placements.jpg",

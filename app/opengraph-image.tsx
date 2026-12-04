@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
-export const alt = "Qspire Techno Solutions Pvt. Ltd. — Empowering Skills. Enriching Careers.";
+export const alt = "QSpire Techno — Empowering Skills. Enriching Careers.";
 export const size = {
   width: 1200,
   height: 630,
@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
               fontWeight: 600,
             }}
           >
-            Qspire Techno Solutions Pvt. Ltd.
+            QSpire Techno
           </span>
         </div>
 

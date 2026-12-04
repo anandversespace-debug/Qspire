@@ -49,7 +49,7 @@ export default async function EventOpenGraphImage({
             {category}
           </span>
           <span style={{ fontSize: "20px", color: "rgba(255,255,255,0.75)" }}>
-            Qspire Techno Solutions
+            QSpire Techno
           </span>
         </div>
 

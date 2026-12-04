@@ -125,21 +125,21 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
       href: "/services/placements",
       eyebrow: "Services · Placements",
       description:
-        "Explore career opportunities matching your education, interests and skills across IT, Non-IT, career guidance and international placements.",
+        "Explore career opportunities matching your education, interests and skills across IT Jobs, Non-IT Jobs, career guidance and international placements.",
     },
     groups: [
       {
         groupLabel: "Career Pathways",
         items: [
           {
-            label: "IT",
+            label: "IT Jobs",
             href: "/services/placements/it",
             eyebrow: "Placements · Career Pathways",
             description:
               "Career preparation across software development, testing, data and technical support roles.",
           },
           {
-            label: "Non-IT",
+            label: "Non-IT Jobs",
             href: "/services/placements/non-it",
             eyebrow: "Placements · Career Pathways",
             description:
@@ -387,4 +387,29 @@ export function getAllServiceRoutes(): string[] {
     }
   }
   return routes;
+}
+
+export function getAdjacentServicePages(
+  category: ServiceCategorySlug,
+  pathname: string
+): {
+  prev: ServiceNavItem | null;
+  next: ServiceNavItem | null;
+} {
+  const config = SERVICE_NAVIGATION_CONFIG[category];
+  const normalized = pathname.replace(/\/+$/, "") || "/";
+  const ordered: ServiceNavItem[] = [
+    config.overview,
+    ...config.groups.flatMap((group) => group.items),
+  ];
+
+  const index = ordered.findIndex((item) => item.href === normalized);
+  if (index === -1) {
+    return { prev: null, next: ordered[1] ?? null };
+  }
+
+  return {
+    prev: index > 0 ? ordered[index - 1] : null,
+    next: index < ordered.length - 1 ? ordered[index + 1] : null,
+  };
 }

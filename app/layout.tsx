@@ -32,14 +32,15 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const title = `${settings.companyName} | ${settings.tagline}`;
+  const siteName = settings.shortName || SITE_META.shortName;
+  const title = `${siteName} | ${settings.tagline}`;
   const description = seoConfig.defaultDescription;
 
   return {
     metadataBase: generateMetadataBase(settings.url || SITE_META.url),
     title: {
       default: title,
-      template: `%s | ${settings.shortName}`,
+      template: `%s | ${siteName}`,
     },
     description,
     keywords: [

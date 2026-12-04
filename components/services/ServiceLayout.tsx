@@ -4,6 +4,7 @@ import { ServicePageHeader } from "@/components/services/ServicePageHeader";
 import { ServiceSidebar } from "@/components/services/ServiceSidebar";
 import { ServiceMobileNavigation } from "@/components/services/ServiceMobileNavigation";
 import { ServiceContent } from "@/components/services/ServiceContent";
+import { ServicePager } from "@/components/services/ServicePager";
 
 export function ServiceLayout({
   category,
@@ -21,7 +22,10 @@ export function ServiceLayout({
 
         <div className="lg:grid lg:grid-cols-[270px_minmax(0,1fr)] lg:items-start lg:gap-12 xl:gap-16">
           <ServiceSidebar category={category} />
-          <ServiceContent>{children}</ServiceContent>
+          <ServiceContent>
+            {children}
+            <ServicePager category={category} />
+          </ServiceContent>
         </div>
       </div>
     </div>

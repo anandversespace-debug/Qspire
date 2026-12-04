@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { SITE_META } from "@/lib/content/site";
 
 export const seoConfig = {
-  siteName: SITE_META.companyName,
+  siteName: SITE_META.shortName,
   shortName: SITE_META.shortName,
-  defaultTitle: `${SITE_META.companyName} | ${SITE_META.tagline}`,
+  defaultTitle: `${SITE_META.shortName} | ${SITE_META.tagline}`,
   defaultDescription:
     "Qspire Techno Solutions brings technology, education and career support together across Product Development, Trainings, Placements and HR Services.",
   url: SITE_META.url,

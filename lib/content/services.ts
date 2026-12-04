@@ -379,7 +379,7 @@ export const PLACEMENTS_CONTENT = {
   categories: [
     {
       id: "it",
-      title: "IT",
+      title: "IT Jobs",
       description:
         "Explore career paths in software development, testing, data, technical support and related technology roles. These are illustrative job categories, not confirmed vacancies.",
       extendedDescription:
@@ -397,7 +397,7 @@ export const PLACEMENTS_CONTENT = {
     },
     {
       id: "non-it",
-      title: "Non-IT",
+      title: "Non-IT Jobs",
       description:
         "Explore roles in operations, administration, sales, customer service and other business functions according to current employer requirements.",
       extendedDescription:
