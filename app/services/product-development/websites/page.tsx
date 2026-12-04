@@ -18,6 +18,8 @@ export default function ProductWebsitesPage() {
       title={item.title}
       description={item.description}
       extendedDescription={item.extendedDescription}
+      imageSrc="/services/product-development/websites.png"
+      imageAlt="QSpire Techno Websites"
       highlights={item.highlights}
       whoItIsFor={item.whoItIsFor}
       engagementNote={item.engagementNote}

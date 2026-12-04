@@ -18,6 +18,8 @@ export default function HrRecruitmentPage() {
       title={item.title}
       description={item.description}
       extendedDescription={item.extendedDescription}
+      imageSrc="/services/hr-services/recruitment.png"
+      imageAlt="QSpire Techno Recruitment Services"
       highlights={item.highlights}
       whoItIsFor={item.whoItIsFor}
       engagementNote={item.engagementNote}

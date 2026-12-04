@@ -18,6 +18,8 @@ export default function PlacementsNonItPage() {
       title={category.title}
       description={category.description}
       extendedDescription={category.extendedDescription}
+      imageSrc="/services/placements/non-it-jobs.png"
+      imageAlt="QSpire Techno Non-IT Jobs"
       highlights={category.highlights}
       whoItIsFor={category.whoItIsFor}
       engagementNote={category.engagementNote}

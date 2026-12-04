@@ -18,6 +18,8 @@ export default function OnJobTrainingPage() {
       title={item.title}
       description={item.description}
       extendedDescription={item.extendedDescription}
+      imageSrc="/services/trainings/on-job-training.png"
+      imageAlt="QSpire Techno On Job Training"
       highlights={item.highlights}
       whoItIsFor={item.whoItIsFor}
       engagementNote={item.engagementNote}

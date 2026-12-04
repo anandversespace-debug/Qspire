@@ -18,6 +18,8 @@ export default function PlacementsAbroadPage() {
       title={category.title}
       description={category.description}
       extendedDescription={category.extendedDescription}
+      imageSrc="/services/placements/placement-abroad.png"
+      imageAlt="QSpire Techno Placement Abroad"
       highlights={category.highlights}
       whoItIsFor={category.whoItIsFor}
       engagementNote={category.engagementNote}

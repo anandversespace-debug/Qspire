@@ -30,6 +30,8 @@ export default function TrainingsEngineeringPage() {
         title={`${track.title} Track`}
         description={track.description}
         extendedDescription={track.extendedDescription}
+        imageSrc="/services/trainings/engineering.png"
+        imageAlt="QSpire Techno Engineering Trainings"
         highlightsTitle="Key Learning Outcomes"
         highlights={track.highlights}
         whoItIsFor={track.whoItIsFor}

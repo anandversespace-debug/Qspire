@@ -18,6 +18,8 @@ export default function HrPayrollPage() {
       title={item.title}
       description={item.description}
       extendedDescription={item.extendedDescription}
+      imageSrc="/services/hr-services/payroll.png"
+      imageAlt="QSpire Techno Payroll Services"
       highlights={item.highlights}
       whoItIsFor={item.whoItIsFor}
       engagementNote={item.engagementNote}

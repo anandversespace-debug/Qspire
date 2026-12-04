@@ -18,6 +18,8 @@ export default function PlacementsItPage() {
       title={category.title}
       description={category.description}
       extendedDescription={category.extendedDescription}
+      imageSrc="/services/placements/it-jobs.png"
+      imageAlt="QSpire Techno IT Jobs"
       highlights={category.highlights}
       whoItIsFor={category.whoItIsFor}
       engagementNote={category.engagementNote}

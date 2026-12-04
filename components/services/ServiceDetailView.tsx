@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ServiceBannerImage } from "@/components/services/ServiceBannerImage";
 
 export interface ServiceDetailCta {
   label: string;
@@ -13,6 +14,8 @@ export interface ServiceDetailViewProps {
   title: string;
   description: string;
   extendedDescription: string;
+  imageSrc?: string;
+  imageAlt?: string;
   highlightsTitle?: string;
   highlights: readonly string[];
   whoItIsForTitle?: string;
@@ -25,6 +28,8 @@ export function ServiceDetailView({
   title,
   description,
   extendedDescription,
+  imageSrc,
+  imageAlt,
   highlightsTitle = "What This Covers",
   highlights,
   whoItIsForTitle = "Who It Is For",
@@ -35,6 +40,14 @@ export function ServiceDetailView({
   return (
     <div className="space-y-8">
       <section className="space-y-4">
+        <ServiceBannerImage
+          src={imageSrc}
+          alt={imageAlt || title}
+          label={title}
+          hint="16:9 Service Visual"
+          aspectRatio="16/9"
+          priority
+        />
         <h2 className="text-2xl font-semibold tracking-tight text-[var(--foreground)]">
           {title}
         </h2>

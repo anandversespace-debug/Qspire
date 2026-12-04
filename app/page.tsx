@@ -159,39 +159,39 @@ export default async function HomePage() {
               {leadershipMembers
                 .filter((m) => !m.category || m.category === "director")
                 .map((director) => {
-                const portraitSrc = director.imageKey
-                  ? `/api/media/${encodeURIComponent(director.imageKey)}`
-                  : director.imageUrl;
-                return (
-                  <div key={director.id} className="space-y-2.5">
-                    {portraitSrc ? (
-                      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={portraitSrc}
-                          alt={director.name}
-                          className="h-full w-full object-cover object-top"
+                  const portraitSrc = director.imageKey
+                    ? `/api/media/${encodeURIComponent(director.imageKey)}`
+                    : director.imageUrl;
+                  return (
+                    <div key={director.id} className="space-y-2.5">
+                      {portraitSrc ? (
+                        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={portraitSrc}
+                            alt={director.name}
+                            className="h-full w-full object-cover object-top"
+                          />
+                        </div>
+                      ) : (
+                        <ImagePlaceholder
+                          label={director.name}
+                          hint="4:5 Portrait"
+                          aspectRatio="4/5"
+                          variant="portrait"
                         />
+                      )}
+                      <div>
+                        <p className="text-sm font-semibold text-[var(--foreground)]">
+                          {director.name}
+                        </p>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--brand-accent-text)]">
+                          {director.role}
+                        </p>
                       </div>
-                    ) : (
-                      <ImagePlaceholder
-                        label={director.name}
-                        hint="4:5 Portrait"
-                        aspectRatio="4/5"
-                        variant="portrait"
-                      />
-                    )}
-                    <div>
-                      <p className="text-sm font-semibold text-[var(--foreground)]">
-                        {director.name}
-                      </p>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--brand-accent-text)]">
-                        {director.role}
-                      </p>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
             </div>
           </Reveal>
         </div>

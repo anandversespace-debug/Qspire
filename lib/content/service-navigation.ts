@@ -9,6 +9,7 @@ export interface ServiceNavItem {
   href: string;
   description: string;
   eyebrow?: string;
+  imageSrc?: string;
 }
 
 export interface ServiceNavGroup {
@@ -49,6 +50,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Engineering",
             href: "/services/trainings/engineering",
             eyebrow: "Trainings · Learning Tracks",
+            imageSrc: "/services/trainings/engineering.png",
             description:
               "Software, construction, architecture, electronics and automation-related learning paths.",
           },
@@ -56,6 +58,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Sciences",
             href: "/services/trainings/sciences",
             eyebrow: "Trainings · Learning Tracks",
+            imageSrc: "/services/trainings/sciences.png",
             description:
               "Data science, clinical research and healthcare-related foundational programs.",
           },
@@ -63,6 +66,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Courses",
             href: "/services/trainings/courses",
             eyebrow: "Trainings · Curriculum",
+            imageSrc: "/services/trainings/courses.png",
             description:
               "Explore all eight documented three-to-four-month training programs across engineering and sciences.",
           },
@@ -75,6 +79,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "On Job Training",
             href: "/services/trainings/on-job-training",
             eyebrow: "Trainings · Practical Programs",
+            imageSrc: "/services/trainings/on-job-training.png",
             description:
               "Hands-on workplace exposure applying technical and operational skills in real workflows.",
           },
@@ -82,6 +87,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Skill Based Courses",
             href: "/services/trainings/skill-based-courses",
             eyebrow: "Trainings · Practical Programs",
+            imageSrc: "/services/trainings/skill-based-courses.png",
             description:
               "Focused, job-relevant modules designed to build competence in high-demand tools and practices.",
           },
@@ -89,6 +95,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Apprenticeship",
             href: "/services/trainings/apprenticeship",
             eyebrow: "Trainings · Practical Programs",
+            imageSrc: "/services/trainings/apprenticeship.png",
             description:
               "Structured apprenticeship pathways combining mentored practice and workplace readiness.",
           },
@@ -135,6 +142,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "IT Jobs",
             href: "/services/placements/it",
             eyebrow: "Placements · Career Pathways",
+            imageSrc: "/services/placements/it-jobs.png",
             description:
               "Career preparation across software development, testing, data and technical support roles.",
           },
@@ -142,6 +150,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Non-IT Jobs",
             href: "/services/placements/non-it",
             eyebrow: "Placements · Career Pathways",
+            imageSrc: "/services/placements/non-it-jobs.png",
             description:
               "Opportunities across operations, administration, sales, customer service and business functions.",
           },
@@ -149,6 +158,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Career Guidance",
             href: "/services/placements/career-guidance",
             eyebrow: "Placements · Support",
+            imageSrc: "/services/placements/career-guidance.png",
             description:
               "Structured guidance on career pathways, role alignment, resume presentation and interview readiness.",
           },
@@ -156,6 +166,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Placement Abroad",
             href: "/services/placements/placement-abroad",
             eyebrow: "Placements · International",
+            imageSrc: "/services/placements/placement-abroad.png",
             description:
               "Employer-aligned placement support for candidates seeking international opportunities.",
           },
@@ -209,6 +220,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Recruitment",
             href: "/services/hr-services/recruitment",
             eyebrow: "HR Services · Capabilities",
+            imageSrc: "/services/hr-services/recruitment.png",
             description:
               "Structured candidate identification, shortlisting and interview coordination for your roles.",
           },
@@ -216,6 +228,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Staffing",
             href: "/services/hr-services/staffing",
             eyebrow: "HR Services · Capabilities",
+            imageSrc: "/services/hr-services/staffing.png",
             description:
               "Permanent, temporary or project-based workforce arrangements aligned with your business needs.",
           },
@@ -223,6 +236,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Payroll",
             href: "/services/hr-services/payroll",
             eyebrow: "HR Services · Capabilities",
+            imageSrc: "/services/hr-services/payroll.png",
             description:
               "Salary processing, statutory deductions, payslip management and compliance-ready payroll support.",
           },
@@ -269,6 +283,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Web Applications",
             href: "/services/product-development/web-applications",
             eyebrow: "Product Development · Capabilities",
+            imageSrc: "/services/product-development/web-applications.png",
             description:
               "Browser-based customer portals, dashboards and internal management systems.",
           },
@@ -276,6 +291,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Websites",
             href: "/services/product-development/websites",
             eyebrow: "Product Development · Capabilities",
+            imageSrc: "/services/product-development/websites.png",
             description:
               "Clear, accessible corporate websites that explain your services and drive enquiries.",
           },
@@ -283,6 +299,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Mobile Apps",
             href: "/services/product-development/mobile-apps",
             eyebrow: "Product Development · Capabilities",
+            imageSrc: "/services/product-development/mobile-apps.png",
             description:
               "Mobile solutions designed for customers, employees and everyday business workflows.",
           },
@@ -290,6 +307,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Custom Software",
             href: "/services/product-development/custom-software",
             eyebrow: "Product Development · Capabilities",
+            imageSrc: "/services/product-development/custom-software.png",
             description:
               "Tailored applications built when off-the-shelf tools do not fit your operations.",
           },
@@ -297,6 +315,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Maintenance",
             href: "/services/product-development/maintenance",
             eyebrow: "Product Development · Capabilities",
+            imageSrc: "/services/product-development/maintenance.png",
             description:
               "Ongoing content updates, issue resolution and agreed maintenance support.",
           },

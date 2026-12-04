@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { TRAININGS_CONTENT } from "@/lib/content/services";
 import { buildPageMetadata } from "@/lib/seo";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +17,16 @@ export const metadata: Metadata = buildPageMetadata({
 export default function TrainingsCoursesPage() {
   return (
     <div className="space-y-8">
+      <div className="relative aspect-[21/9] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+        <Image
+          src="/services/trainings/courses.png"
+          alt="QSpire Techno Training Courses"
+          fill
+          sizes="(max-width: 1024px) 100vw, 800px"
+          className="object-cover"
+          priority
+        />
+      </div>
       <p className="text-base leading-[1.7] text-[var(--muted-foreground)]">
         {TRAININGS_CONTENT.coursesNote}
       </p>

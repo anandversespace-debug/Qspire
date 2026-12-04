@@ -18,6 +18,8 @@ export default function ProductMobileAppsPage() {
       title={item.title}
       description={item.description}
       extendedDescription={item.extendedDescription}
+      imageSrc="/services/product-development/mobile-apps.png"
+      imageAlt="QSpire Techno Mobile Apps"
       highlights={item.highlights}
       whoItIsFor={item.whoItIsFor}
       engagementNote={item.engagementNote}

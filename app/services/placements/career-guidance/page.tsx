@@ -18,6 +18,8 @@ export default function PlacementsCareerGuidancePage() {
       title={category.title}
       description={category.description}
       extendedDescription={category.extendedDescription}
+      imageSrc="/services/placements/career-guidance.png"
+      imageAlt="QSpire Techno Career Guidance"
       highlights={category.highlights}
       whoItIsFor={category.whoItIsFor}
       engagementNote={category.engagementNote}

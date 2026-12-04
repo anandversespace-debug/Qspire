@@ -18,6 +18,8 @@ export default function SkillBasedCoursesPage() {
       title={item.title}
       description={item.description}
       extendedDescription={item.extendedDescription}
+      imageSrc="/services/trainings/skill-based-courses.png"
+      imageAlt="QSpire Techno Skill Based Courses"
       highlights={item.highlights}
       whoItIsFor={item.whoItIsFor}
       engagementNote={item.engagementNote}

@@ -18,6 +18,8 @@ export default function ProductCustomSoftwarePage() {
       title={item.title}
       description={item.description}
       extendedDescription={item.extendedDescription}
+      imageSrc="/services/product-development/custom-software.png"
+      imageAlt="QSpire Techno Custom Software"
       highlights={item.highlights}
       whoItIsFor={item.whoItIsFor}
       engagementNote={item.engagementNote}

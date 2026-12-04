@@ -18,6 +18,8 @@ export default function HrStaffingPage() {
       title={item.title}
       description={item.description}
       extendedDescription={item.extendedDescription}
+      imageSrc="/services/hr-services/staffing.png"
+      imageAlt="QSpire Techno Staffing Services"
       highlights={item.highlights}
       whoItIsFor={item.whoItIsFor}
       engagementNote={item.engagementNote}
