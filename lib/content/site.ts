@@ -25,38 +25,25 @@ export const MAIN_NAV: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Blog", href: "/blog" },
+  { label: "Events", href: "/events" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const SERVICES_DROPDOWN: ServiceDropdownCategory[] = [
   {
-    title: "Product Development",
-    slug: "product-development",
-    href: "/services/product-development",
-    description:
-      "Web applications, websites, mobile apps, custom software and ongoing maintenance.",
-    subItems: [
-      { label: "Web Applications", href: "/services/product-development#web-applications" },
-      { label: "Websites", href: "/services/product-development#websites" },
-      { label: "Mobile Apps", href: "/services/product-development#mobile-apps" },
-      { label: "Custom Software", href: "/services/product-development#custom-software" },
-      { label: "Maintenance", href: "/services/product-development#maintenance" },
-    ],
-  },
-  {
     title: "Trainings",
     slug: "trainings",
     href: "/services/trainings",
     description:
-      "Engineering and sciences programs, structured courses, internships and guided projects.",
+      "Engineering and sciences programs, on-job training, skill-based courses and apprenticeships.",
     subItems: [
-      { label: "Engineering", href: "/services/trainings#engineering" },
-      { label: "Sciences", href: "/services/trainings#sciences" },
-      { label: "Courses", href: "/services/trainings#courses" },
-      { label: "Internships", href: "/services/trainings#internships" },
-      { label: "Projects", href: "/services/trainings#projects" },
+      { label: "Engineering", href: "/services/trainings/engineering" },
+      { label: "Sciences", href: "/services/trainings/sciences" },
+      { label: "Courses", href: "/services/trainings/courses" },
+      { label: "On Job Training", href: "/services/trainings/on-job-training" },
+      { label: "Skill Based Courses", href: "/services/trainings/skill-based-courses" },
+      { label: "Apprenticeship", href: "/services/trainings/apprenticeship" },
     ],
   },
   {
@@ -64,23 +51,39 @@ export const SERVICES_DROPDOWN: ServiceDropdownCategory[] = [
     slug: "placements",
     href: "/services/placements",
     description:
-      "Career preparation, IT and non-IT opportunities, candidate registration and employer enquiry.",
+      "Career guidance, IT and non-IT opportunities, placement abroad, candidate registration and employer enquiry.",
     subItems: [
-      { label: "IT", href: "/services/placements#it" },
-      { label: "Non-IT", href: "/services/placements#non-it" },
-      { label: "Candidate Registration", href: "/services/placements#candidate-registration" },
-      { label: "Employer Enquiry", href: "/services/placements#employer-enquiry" },
+      { label: "IT", href: "/services/placements/it" },
+      { label: "Non-IT", href: "/services/placements/non-it" },
+      { label: "Career Guidance", href: "/services/placements/career-guidance" },
+      { label: "Placement Abroad", href: "/services/placements/placement-abroad" },
+      { label: "Candidate Registration", href: "/services/placements/candidate-registration" },
+      { label: "Employer Enquiry", href: "/services/placements/employer-enquiry" },
     ],
   },
   {
     title: "HR Services",
     slug: "hr-services",
     href: "/services/hr-services",
-    description: "Recruitment, staffing and HR consulting tailored to your organization.",
+    description: "Recruitment, staffing and payroll solutions tailored to your organization.",
     subItems: [
-      { label: "Recruitment", href: "/services/hr-services#recruitment" },
-      { label: "Staffing", href: "/services/hr-services#staffing" },
-      { label: "HR Consulting", href: "/services/hr-services#hr-consulting" },
+      { label: "Recruitment", href: "/services/hr-services/recruitment" },
+      { label: "Staffing", href: "/services/hr-services/staffing" },
+      { label: "Payroll", href: "/services/hr-services/payroll" },
+    ],
+  },
+  {
+    title: "Product Development",
+    slug: "product-development",
+    href: "/services/product-development",
+    description:
+      "Web applications, websites, mobile apps, custom software and ongoing maintenance.",
+    subItems: [
+      { label: "Web Applications", href: "/services/product-development/web-applications" },
+      { label: "Websites", href: "/services/product-development/websites" },
+      { label: "Mobile Apps", href: "/services/product-development/mobile-apps" },
+      { label: "Custom Software", href: "/services/product-development/custom-software" },
+      { label: "Maintenance", href: "/services/product-development/maintenance" },
     ],
   },
 ];
@@ -88,7 +91,7 @@ export const SERVICES_DROPDOWN: ServiceDropdownCategory[] = [
 export const FOOTER_QUICK_LINKS: NavItem[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Blog", href: "/blog" },
+  { label: "Events", href: "/events" },
   { label: "Resources", href: "/resources" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },

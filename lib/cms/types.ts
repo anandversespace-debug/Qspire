@@ -25,6 +25,7 @@ export interface LeadershipMember {
   name: string;
   role: string;
   bio: string;
+  category?: "director" | "team";
   order: number;
   imageKey?: string;
   imageUrl?: string;
@@ -48,9 +49,14 @@ export interface PageContentData {
   homeHeroEyebrow: string;
   homeHeroHeading: string;
   homeHeroDescription: string;
+  aboutHeroEyebrow: string;
+  aboutHeroHeading: string;
+  aboutHeroDescription: string;
   aboutWhoWeAre: string;
   aboutVision: string;
   aboutMission: string;
+  aboutCtaHeading: string;
+  aboutCtaDescription: string;
   careersOpeningsNotice: string;
 }
 
@@ -64,6 +70,19 @@ export interface BlogPost {
   content: string;
   published: boolean;
   publishedAt: string;
+  updatedAt: string;
+}
+
+export interface JobOpening {
+  id: string;
+  title: string;
+  department: "Trainings" | "Placements" | "HR Services" | "Product Development" | "Operations";
+  location: string;
+  employmentType: "Full-Time" | "Part-Time" | "Contract" | "Internship";
+  experience: string;
+  description: string;
+  active: boolean;
+  createdAt: string;
   updatedAt: string;
 }
 

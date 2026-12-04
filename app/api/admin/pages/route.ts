@@ -14,9 +14,14 @@ const pageContentSchema = z.object({
   homeHeroEyebrow: z.string().trim().min(2),
   homeHeroHeading: z.string().trim().min(5),
   homeHeroDescription: z.string().trim().min(10),
+  aboutHeroEyebrow: z.string().trim().min(2),
+  aboutHeroHeading: z.string().trim().min(5),
+  aboutHeroDescription: z.string().trim().min(10),
   aboutWhoWeAre: z.string().trim().min(10),
   aboutVision: z.string().trim().min(10),
   aboutMission: z.string().trim().min(10),
+  aboutCtaHeading: z.string().trim().min(3),
+  aboutCtaDescription: z.string().trim().min(10),
   careersOpeningsNotice: z.string().trim().min(5),
 });
 

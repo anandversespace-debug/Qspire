@@ -1,0 +1,10 @@
+import * as React from "react";
+import { ServiceLayout } from "@/components/services/ServiceLayout";
+
+export default function TrainingsLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return <ServiceLayout category="trainings">{children}</ServiceLayout>;
+}

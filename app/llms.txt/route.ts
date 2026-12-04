@@ -28,16 +28,16 @@ export async function GET() {
     `- [Home](${baseUrl}/): Company overview, service verticals, featured courses, leadership, and consultation enquiry.`,
     `- [About Us](${baseUrl}/about): Vision, mission, values, and leadership team.`,
     `- [Services](${baseUrl}/services): Overview of all four service verticals.`,
-    `- [Blog](${baseUrl}/blog): Practical articles across technology, trainings, placements, and HR.`,
+    `- [Events](${baseUrl}/events): Workshops, career drives, training sessions and community events.`,
     `- [Resources & FAQs](${baseUrl}/resources): Learning and career insights, events notice, and frequently asked questions.`,
     `- [Careers](${baseUrl}/careers): Work with Qspire and submit career applications.`,
     `- [Contact](${baseUrl}/contact): Contact details and service enquiry form.`,
     "",
     "## Service Verticals",
+    `- [Trainings](${baseUrl}/services/trainings): Engineering and Sciences learning tracks, structured courses, on-job training, skill-based courses, and apprenticeships.`,
+    `- [Placements](${baseUrl}/services/placements): IT and Non-IT career preparation, career guidance, placement abroad, candidate registration, and employer enquiries (employment is not guaranteed).`,
+    `- [HR Services](${baseUrl}/services/hr-services): Recruitment, Staffing, and Payroll.`,
     `- [Product Development](${baseUrl}/services/product-development): Web Applications, Websites, Mobile Apps, Custom Software, and Maintenance.`,
-    `- [Trainings](${baseUrl}/services/trainings): Engineering and Sciences learning tracks, structured courses, internships, and guided projects.`,
-    `- [Placements](${baseUrl}/services/placements): IT and Non-IT career preparation, candidate registration, and employer enquiries (employment is not guaranteed).`,
-    `- [HR Services](${baseUrl}/services/hr-services): Recruitment, Staffing, and HR Consulting.`,
     "",
     "## Documented Training Courses (Listed 3–4 Months, Subject to Confirmation)",
     ...TRAININGS_CONTENT.courses.map(
@@ -50,10 +50,10 @@ export async function GET() {
   ];
 
   if (posts.length > 0) {
-    lines.push("## Published Blog Articles");
+    lines.push("## Published Events");
     for (const post of posts) {
       lines.push(
-        `- [${post.title}](${baseUrl}/blog/${post.slug}) (${post.category}, ${post.publishedAt}): ${post.excerpt}`
+        `- [${post.title}](${baseUrl}/events/${post.slug}) (${post.category}, ${post.publishedAt}): ${post.excerpt}`
       );
     }
     lines.push("");

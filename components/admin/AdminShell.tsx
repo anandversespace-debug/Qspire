@@ -10,6 +10,8 @@ import {
   Newspaper,
   Inbox,
   Users,
+  UserCheck,
+  Briefcase,
   LogOut,
   ExternalLink,
   Menu,
@@ -31,12 +33,14 @@ const ADMIN_MAIN_LINKS = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Site Settings", href: "/admin/settings", icon: Settings },
   { label: "Page Content", href: "/admin/pages", icon: FileText },
-  { label: "Blog Posts", href: "/admin/blog", icon: Newspaper },
+  { label: "Directors & Team", href: "/admin/leadership", icon: UserCheck },
+  { label: "Openings Management", href: "/admin/openings", icon: Briefcase },
+  { label: "Events", href: "/admin/events", icon: Newspaper },
   { label: "User Management", href: "/admin/users", icon: Users },
 ];
 
 const EDITOR_MAIN_LINKS = [
-  { label: "Blog Posts", href: "/admin/blog", icon: Newspaper },
+  { label: "Events", href: "/admin/events", icon: Newspaper },
 ];
 
 const SHORT_FORM_LABELS: Record<SubmissionFormSlug, string> = {
@@ -84,7 +88,7 @@ export function AdminShell({
       {/* Brand Bar aligned to h-16 header */}
       <div className="flex h-16 shrink-0 items-center gap-3 border-b border-[var(--border)] pl-5 pr-14 lg:pr-5">
         <Link
-          href={isAdmin ? "/admin" : "/admin/blog"}
+          href={isAdmin ? "/admin" : "/admin/events"}
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-2.5 rounded-lg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
         >
@@ -195,8 +199,8 @@ export function AdminShell({
 
   return (
     <div className="min-h-screen bg-[var(--surface)] lg:flex">
-      {/* Desktop LeftNav — sticky, full height, non-scrollable */}
-      <aside className="hidden w-64 shrink-0 border-r border-[var(--border)] bg-[var(--background)] lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-hidden">
+      {/* Desktop LeftNav — sticky, full height, independently scrollable */}
+      <aside className="hidden w-64 shrink-0 border-r border-[var(--border)] bg-[var(--background)] lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto">
         {sidebarContent}
       </aside>
 
@@ -223,7 +227,7 @@ export function AdminShell({
 
             <nav aria-label="CMS Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-sm">
               <Link
-                href={isAdmin ? "/admin" : "/admin/blog"}
+                href={isAdmin ? "/admin" : "/admin/events"}
                 className="hidden font-mono text-xs uppercase tracking-[0.06em] text-[var(--muted-foreground)] hover:text-[var(--primary)] sm:inline"
               >
                 CMS

@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowDown, Briefcase, Clock, MapPin } from "lucide-react";
 import { CAREERS_CONTENT } from "@/lib/content/pages";
-import { getPageContent } from "@/lib/cms/store";
+import { getOpenings, getPageContent } from "@/lib/cms/store";
 import { buildPageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ResumeApplicationForm } from "@/components/forms/ResumeApplicationForm";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -17,7 +21,10 @@ export const metadata: Metadata = buildPageMetadata({
 export const dynamic = "force-dynamic";
 
 export default async function CareersPage() {
-  const cmsContent = await getPageContent();
+  const [cmsContent, openings] = await Promise.all([
+    getPageContent(),
+    getOpenings(true),
+  ]);
 
   return (
     <>
@@ -39,18 +46,62 @@ export default async function CareersPage() {
       </section>
 
       <section className="site-section border-b border-[var(--border)] bg-[var(--background)]">
-        <div className="site-container space-y-6">
+        <div className="site-container space-y-8">
           <SectionHeading index="01" heading={CAREERS_CONTENT.openings.heading} />
-          <Card className="max-w-[720px] bg-[var(--surface)]">
-            <CardHeader>
-              <CardTitle className="text-lg">Confirmed Vacancies</CardTitle>
-              <CardDescription>{cmsContent.careersOpeningsNotice}</CardDescription>
-            </CardHeader>
-          </Card>
+          {openings.length === 0 ? (
+            <Card className="max-w-[720px] bg-[var(--surface)]">
+              <CardHeader>
+                <CardTitle className="text-lg">Confirmed Vacancies</CardTitle>
+                <CardDescription>{cmsContent.careersOpeningsNotice}</CardDescription>
+              </CardHeader>
+            </Card>
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2">
+              {openings.map((job) => (
+                <Card key={job.id} className="flex flex-col justify-between bg-[var(--surface)]">
+                  <CardHeader className="space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge>{job.department}</Badge>
+                      <Badge variant="outline">{job.employmentType}</Badge>
+                    </div>
+                    <CardTitle>{job.title}</CardTitle>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                        {job.location}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                        {job.experience}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
+                        {job.employmentType}
+                      </span>
+                    </div>
+                    <CardDescription className="pt-1 leading-relaxed text-[var(--foreground)]/85">
+                      {job.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="pt-2">
+                    <Button asChild size="sm">
+                      <Link href="#career-application" className="inline-flex items-center gap-1.5">
+                        <span>Apply Now</span>
+                        <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      <section className="site-section bg-[var(--surface)]">
+      <section
+        id="career-application"
+        className="site-section bg-[var(--surface)] scroll-mt-20"
+      >
         <div className="site-container grid gap-10 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
             <SectionHeading

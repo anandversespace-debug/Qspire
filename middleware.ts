@@ -79,7 +79,7 @@ export async function middleware(request: NextRequest) {
   // Redirect authenticated users away from login page to their landing route
   if (isLoginPage) {
     if (session) {
-      const target = session.role === "editor" ? "/admin/blog" : "/admin";
+      const target = session.role === "editor" ? "/admin/events" : "/admin";
       return NextResponse.redirect(new URL(target, request.url));
     }
     return NextResponse.next();
@@ -93,16 +93,16 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/admin/login", request.url));
   }
 
-  // Enforce editor role restrictions: blog management only
+  // Enforce editor role restrictions: events management only
   if (session.role === "editor") {
-    const isAllowedEditorPage = pathname === "/admin/blog" || pathname.startsWith("/admin/blog/");
-    const isAllowedEditorApi = pathname === "/api/admin/blog" || pathname.startsWith("/api/admin/blog/");
+    const isAllowedEditorPage = pathname === "/admin/events" || pathname.startsWith("/admin/events/");
+    const isAllowedEditorApi = pathname === "/api/admin/events" || pathname.startsWith("/api/admin/events/");
 
     if (isApiRoute && !isAllowedEditorApi) {
       return NextResponse.json({ ok: false, message: "Forbidden" }, { status: 403 });
     }
     if (!isApiRoute && !isAllowedEditorPage) {
-      return NextResponse.redirect(new URL("/admin/blog", request.url));
+      return NextResponse.redirect(new URL("/admin/events", request.url));
     }
   }
 

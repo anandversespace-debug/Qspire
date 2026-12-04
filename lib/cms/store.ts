@@ -7,6 +7,7 @@ import { CAREERS_CONTENT } from "@/lib/content/pages";
 import type {
   BlogPost,
   FormSubmission,
+  JobOpening,
   LeadershipMember,
   PageContentData,
   SiteSettingsData,
@@ -36,9 +37,14 @@ export function getDefaultPageContent(): PageContentData {
     homeHeroEyebrow: HOME_CONTENT.hero.eyebrow,
     homeHeroHeading: HOME_CONTENT.hero.heading,
     homeHeroDescription: HOME_CONTENT.hero.description,
+    aboutHeroEyebrow: ABOUT_CONTENT.hero.eyebrow,
+    aboutHeroHeading: ABOUT_CONTENT.hero.heading,
+    aboutHeroDescription: ABOUT_CONTENT.hero.description,
     aboutWhoWeAre: ABOUT_CONTENT.whoWeAre.description,
     aboutVision: ABOUT_CONTENT.visionMission.vision.description,
     aboutMission: ABOUT_CONTENT.visionMission.mission.description,
+    aboutCtaHeading: ABOUT_CONTENT.workWithUs.heading,
+    aboutCtaDescription: ABOUT_CONTENT.workWithUs.description,
     careersOpeningsNotice: CAREERS_CONTENT.openings.description,
   };
 }
@@ -126,7 +132,7 @@ export async function getPageContent(): Promise<PageContentData> {
     if (!doc) return getDefaultPageContent();
     const { _id: _omit, ...rest } = doc;
     void _omit;
-    return rest;
+    return { ...getDefaultPageContent(), ...rest };
   } catch {
     return getDefaultPageContent();
   }
@@ -290,6 +296,7 @@ const DEFAULT_LEADERSHIP: LeadershipMember[] = ABOUT_CONTENT.leadership.director
       name: d.name,
       role: d.role,
       bio: d.bio,
+      category: "director",
       order: idx + 1,
       imageUrl: DEFAULT_LEADERSHIP_IMAGES[id],
       updatedAt: "2026-11-01",
@@ -321,6 +328,7 @@ export async function getLeadershipMembers(): Promise<LeadershipMember[]> {
     const deduped = Array.from(new Map(docs.map((d) => [d.id, d])).values());
     return deduped.map((d) => ({
       ...d,
+      category: d.category ?? "director",
       imageUrl: d.imageUrl || DEFAULT_LEADERSHIP_IMAGES[d.id],
     }));
   } catch {
@@ -360,6 +368,44 @@ export async function deleteLeadershipMember(id: string): Promise<LeadershipMemb
     }
   }
 
+  await col.deleteOne({ id });
+  return existing;
+}
+
+export async function getOpenings(onlyActive = false): Promise<JobOpening[]> {
+  if (!isMongoConfigured()) return [];
+  try {
+    const db = await getDb();
+    const query = onlyActive ? { active: true } : {};
+    return await db
+      .collection<JobOpening>("openings")
+      .find(query, { projection: { _id: 0 } })
+      .sort({ createdAt: -1 })
+      .toArray();
+  } catch {
+    return [];
+  }
+}
+
+export async function createOpening(opening: JobOpening): Promise<JobOpening> {
+  const db = await getDb();
+  await db.collection<JobOpening>("openings").insertOne({ ...opening });
+  return opening;
+}
+
+export async function updateOpening(opening: JobOpening): Promise<JobOpening | null> {
+  const db = await getDb();
+  const res = await db
+    .collection<JobOpening>("openings")
+    .updateOne({ id: opening.id }, { $set: { ...opening } });
+  return res.matchedCount > 0 ? opening : null;
+}
+
+export async function deleteOpening(id: string): Promise<JobOpening | null> {
+  const db = await getDb();
+  const col = db.collection<JobOpening>("openings");
+  const existing = await col.findOne({ id }, { projection: { _id: 0 } });
+  if (!existing) return null;
   await col.deleteOne({ id });
   return existing;
 }

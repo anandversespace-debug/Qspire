@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getBlogPosts, getSiteSettings } from "@/lib/cms/store";
+import { getAllServiceRoutes } from "@/lib/content/service-navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -13,13 +14,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/about",
     "/services",
-    "/services/product-development",
-    "/services/trainings",
-    "/services/placements",
-    "/services/hr-services",
+    ...getAllServiceRoutes(),
     "/careers",
     "/contact",
-    "/blog",
+    "/events",
+    "/register/candidate",
+    "/register/employer",
     "/resources",
     "/privacy-policy",
     "/terms",
@@ -34,12 +34,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "" ? 1 : route.startsWith("/services") ? 0.8 : 0.7,
   }));
 
-  const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${settings.url}/blog/${post.slug}`,
+  const eventEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${settings.url}/events/${post.slug}`,
     lastModified: new Date(post.updatedAt || post.publishedAt),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
-  return [...baseEntries, ...blogEntries];
+  return [...baseEntries, ...eventEntries];
 }

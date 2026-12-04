@@ -15,7 +15,7 @@ export default async function AdminDashboardPage() {
     redirect("/admin/login");
   }
   if (session.role !== "admin") {
-    redirect("/admin/blog");
+    redirect("/admin/events");
   }
 
   const [posts, submissions] = await Promise.all([
@@ -37,7 +37,7 @@ export default async function AdminDashboardPage() {
             Dashboard
           </h1>
           <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-            Manage site settings, contact &amp; address details, page copy, blog articles, and form submissions.
+            Manage site settings, contact &amp; address details, page copy, directors &amp; team, events, and form submissions.
           </p>
         </div>
 
@@ -54,7 +54,7 @@ export default async function AdminDashboardPage() {
 
           <Card>
             <CardHeader className="pb-2">
-              <CardDescription>Blog Articles</CardDescription>
+              <CardDescription>Events &amp; Updates</CardDescription>
               <CardTitle className="text-3xl">{posts.length}</CardTitle>
             </CardHeader>
             <CardContent>
@@ -102,15 +102,15 @@ export default async function AdminDashboardPage() {
             </Card>
           </Link>
 
-          <Link href="/admin/blog" className="group block">
+          <Link href="/admin/events" className="group block">
             <Card interactive className="h-full">
               <CardHeader>
                 <Newspaper className="h-5 w-5 text-[var(--primary)]" aria-hidden="true" />
                 <CardTitle className="text-lg group-hover:text-[var(--primary)]">
-                  Blog Management
+                  Events Management
                 </CardTitle>
                 <CardDescription>
-                  Create, edit, publish or unpublish articles on /blog.
+                  Create, edit, publish or unpublish events on /events.
                 </CardDescription>
               </CardHeader>
             </Card>

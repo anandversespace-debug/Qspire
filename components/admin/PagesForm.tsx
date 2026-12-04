@@ -84,9 +84,36 @@ export function PagesForm({ initial }: { initial: PageContentData }) {
       <Card>
         <CardHeader>
           <CardTitle>About Us Page (/about)</CardTitle>
-          <CardDescription>Company overview, vision, and mission statements.</CardDescription>
+          <CardDescription>Hero, Who We Are, Vision, Mission, and Work With Us CTA copy.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="aboutHeroEyebrow" required>Hero eyebrow</Label>
+            <Input
+              id="aboutHeroEyebrow"
+              value={form.aboutHeroEyebrow}
+              onChange={(e) => updateField("aboutHeroEyebrow", e.target.value)}
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="aboutHeroHeading" required>Hero heading</Label>
+            <Input
+              id="aboutHeroHeading"
+              value={form.aboutHeroHeading}
+              onChange={(e) => updateField("aboutHeroHeading", e.target.value)}
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="aboutHeroDescription" required>Hero description</Label>
+            <Textarea
+              id="aboutHeroDescription"
+              value={form.aboutHeroDescription}
+              onChange={(e) => updateField("aboutHeroDescription", e.target.value)}
+              required
+            />
+          </div>
           <div className="space-y-2">
             <Label htmlFor="aboutWhoWeAre" required>Who We Are</Label>
             <Textarea
@@ -111,6 +138,24 @@ export function PagesForm({ initial }: { initial: PageContentData }) {
               id="aboutMission"
               value={form.aboutMission}
               onChange={(e) => updateField("aboutMission", e.target.value)}
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="aboutCtaHeading" required>CTA heading</Label>
+            <Input
+              id="aboutCtaHeading"
+              value={form.aboutCtaHeading}
+              onChange={(e) => updateField("aboutCtaHeading", e.target.value)}
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="aboutCtaDescription" required>CTA description</Label>
+            <Textarea
+              id="aboutCtaDescription"
+              value={form.aboutCtaDescription}
+              onChange={(e) => updateField("aboutCtaDescription", e.target.value)}
               required
             />
           </div>

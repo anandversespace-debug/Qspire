@@ -32,7 +32,7 @@ export default function AdminLoginPage() {
         setLoading(false);
         return;
       }
-      const target = data.user?.role === "editor" ? "/admin/blog" : "/admin";
+      const target = data.user?.role === "editor" ? "/admin/events" : "/admin";
       router.push(target);
       router.refresh();
     } catch {

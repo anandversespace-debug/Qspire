@@ -29,8 +29,8 @@
   --info: #1d4ed8;
   --radius: 0.5rem;
   --container-max: 1440px;
-  --section-space: clamp(56px, 8vw, 120px);
-  --page-gutter: clamp(20px, 4vw, 48px);
+  --section-space: clamp(48px, 7vw, 108px);
+  --page-gutter: clamp(16px, 4vw, 32px);
 }
 
 @theme inline {
@@ -77,6 +77,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   overflow-x: clip;
+  overflow-wrap: break-word;
 }
 
 h1,

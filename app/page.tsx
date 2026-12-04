@@ -156,7 +156,9 @@ export default async function HomePage() {
               </Button>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:col-span-6">
-              {leadershipMembers.map((director) => {
+              {leadershipMembers
+                .filter((m) => !m.category || m.category === "director")
+                .map((director) => {
                 const portraitSrc = director.imageKey
                   ? `/api/media/${encodeURIComponent(director.imageKey)}`
                   : director.imageUrl;

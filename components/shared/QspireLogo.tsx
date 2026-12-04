@@ -33,8 +33,8 @@ export function QspireLogo({
           "relative flex items-center justify-center",
           "max-w-full overflow-hidden",
           isFooter
-            ? "w-[260px] sm:w-[300px]"
-            : "w-[180px] sm:w-[220px] lg:w-[260px]",
+            ? "w-[240px] sm:w-[320px]"
+            : "w-[175px] sm:w-[235px] lg:w-[290px]",
           isDark && "rounded-md bg-white px-3 py-2"
         )}
       >

@@ -13,20 +13,10 @@ export const HOME_CONTENT = {
     subtitle: "Explore our four service categories:",
     items: [
       {
-        title: "Product Development",
-        description:
-          "Turn your ideas into useful digital products. From web applications and websites to mobile apps, custom software and ongoing maintenance, we help you plan solutions around your users and business needs.",
-        offerings: ["Web Applications", "Websites", "Mobile Apps", "Custom Software", "Maintenance"],
-        ctaLabel: "Explore Product Development",
-        href: "/services/product-development",
-        imageSrc: "/services/product-development.jpg",
-        imageAlt: "Qspire Product Development services",
-      },
-      {
         title: "Trainings",
         description:
-          "Develop practical knowledge through engineering and sciences programs, structured courses, internships and guided projects that connect classroom learning with real work.",
-        offerings: ["Engineering", "Sciences", "Courses", "Internships", "Projects"],
+          "Develop practical knowledge through engineering and sciences programs, on-job training, skill-based courses and apprenticeships that connect learning with real work.",
+        offerings: ["Engineering", "Sciences", "On Job Training", "Skill Based Courses", "Apprenticeship"],
         ctaLabel: "Explore Trainings",
         href: "/services/trainings",
         imageSrc: "/services/training.png",
@@ -35,8 +25,8 @@ export const HOME_CONTENT = {
       {
         title: "Placements",
         description:
-          "Prepare for your next career opportunity across IT and non-IT roles, register as a candidate or connect with our team for employer hiring requirements.",
-        offerings: ["IT", "Non-IT", "Candidate Registration", "Employer Enquiry"],
+          "Prepare for your next career opportunity across IT and non-IT roles, with career guidance, placement abroad support, candidate registration and employer enquiry.",
+        offerings: ["IT", "Non-IT", "Career Guidance", "Placement Abroad", "Candidate Registration"],
         ctaLabel: "Explore Placements",
         href: "/services/placements",
         imageSrc: "/services/placements.jpg",
@@ -45,12 +35,22 @@ export const HOME_CONTENT = {
       {
         title: "HR Services",
         description:
-          "Find a workforce solution that fits your organization. Discuss recruitment, staffing and HR consulting requirements with our team.",
-        offerings: ["Recruitment", "Staffing", "HR Consulting"],
+          "Find a workforce solution that fits your organization. Discuss recruitment, staffing and payroll requirements with our team.",
+        offerings: ["Recruitment", "Staffing", "Payroll"],
         ctaLabel: "Explore HR Services",
         href: "/services/hr-services",
         imageSrc: "/services/hr.png",
         imageAlt: "Qspire HR Services",
+      },
+      {
+        title: "Product Development",
+        description:
+          "Turn your ideas into useful digital products. From web applications and websites to mobile apps, custom software and ongoing maintenance, we help you plan solutions around your users and business needs.",
+        offerings: ["Web Applications", "Websites", "Mobile Apps", "Custom Software", "Maintenance"],
+        ctaLabel: "Explore Product Development",
+        href: "/services/product-development",
+        imageSrc: "/services/product-development.jpg",
+        imageAlt: "Qspire Product Development services",
       },
     ],
   },

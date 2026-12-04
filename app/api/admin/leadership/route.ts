@@ -25,6 +25,7 @@ const leadershipSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters."),
   role: z.string().trim().min(2, "Role/designation is required."),
   bio: z.string().trim().min(10, "Biography must be at least 10 characters."),
+  category: z.enum(["director", "team"]).default("director"),
   order: z.coerce.number().int().min(1).max(999).default(1),
 });
 
@@ -81,6 +82,7 @@ export async function POST(request: Request) {
       name: String(formData.get("name") ?? ""),
       role: String(formData.get("role") ?? ""),
       bio: String(formData.get("bio") ?? ""),
+      category: String(formData.get("category") ?? "director"),
       order: formData.get("order") ?? 1,
     });
 
@@ -98,6 +100,7 @@ export async function POST(request: Request) {
       name: parsed.data.name,
       role: parsed.data.role,
       bio: parsed.data.bio,
+      category: parsed.data.category,
       order: parsed.data.order,
       ...(uploadedKey ? { imageKey: uploadedKey } : {}),
       updatedAt: new Date().toISOString().slice(0, 10),
@@ -137,6 +140,7 @@ export async function PUT(request: Request) {
       name: String(formData.get("name") ?? ""),
       role: String(formData.get("role") ?? ""),
       bio: String(formData.get("bio") ?? ""),
+      category: String(formData.get("category") ?? "director"),
       order: formData.get("order") ?? 1,
     });
 
@@ -168,6 +172,7 @@ export async function PUT(request: Request) {
       name: parsed.data.name,
       role: parsed.data.role,
       bio: parsed.data.bio,
+      category: parsed.data.category,
       order: parsed.data.order,
       ...(nextImageKey ? { imageKey: nextImageKey } : {}),
       updatedAt: new Date().toISOString().slice(0, 10),

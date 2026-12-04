@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { SelectField } from "@/components/ui/select";
 
 export function LeadershipManager({
   initialMembers,
@@ -20,6 +21,7 @@ export function LeadershipManager({
   const [editingId, setEditingId] = React.useState<string | null>(null);
   const [name, setName] = React.useState("");
   const [role, setRole] = React.useState("Director");
+  const [category, setCategory] = React.useState<"director" | "team">("director");
   const [bio, setBio] = React.useState("");
   const [order, setOrder] = React.useState("1");
   const [selectedImage, setSelectedImage] = React.useState<File | null>(null);
@@ -35,6 +37,7 @@ export function LeadershipManager({
     setEditingId(null);
     setName("");
     setRole("Director");
+    setCategory("director");
     setBio("");
     setOrder(String(members.length + 1));
     setSelectedImage(null);
@@ -46,6 +49,7 @@ export function LeadershipManager({
     setEditingId(member.id);
     setName(member.name);
     setRole(member.role);
+    setCategory(member.category ?? "director");
     setBio(member.bio);
     setOrder(String(member.order));
     setSelectedImage(null);
@@ -65,6 +69,7 @@ export function LeadershipManager({
       if (editingId) formData.append("id", editingId);
       formData.append("name", name);
       formData.append("role", role);
+      formData.append("category", category);
       formData.append("bio", bio);
       formData.append("order", order || "1");
       if (removeImage) formData.append("removeImage", "true");
@@ -118,14 +123,31 @@ export function LeadershipManager({
     <div className="space-y-8">
       <Card>
         <CardHeader>
-          <CardTitle>{editingId ? "Edit Leadership Profile" : "Add Leadership Member"}</CardTitle>
+          <CardTitle>{editingId ? "Edit Director / Team Profile" : "Add Director or Team Member"}</CardTitle>
           <CardDescription>
-            Profiles appear on the Home and About Us pages. Portrait images are stored securely in S3.
+            Directors appear on the Home and About Us pages; Our Team members appear on the About Us page. Portrait images are stored securely in S3.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSave} className="space-y-4">
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-4">
+              <div className="space-y-2 md:col-span-1">
+                <Label htmlFor="leader-category" required>Section</Label>
+                <SelectField
+                  id="leader-category"
+                  value={category}
+                  onValueChange={(v) => {
+                    const next = v === "team" ? "team" : "director";
+                    setCategory(next);
+                    if (!editingId && next === "team" && role === "Director") {
+                      setRole("");
+                    } else if (!editingId && next === "director" && !role) {
+                      setRole("Director");
+                    }
+                  }}
+                  options={["director", "team"]}
+                />
+              </div>
               <div className="space-y-2 md:col-span-1">
                 <Label htmlFor="leader-name" required>Full name</Label>
                 <Input
@@ -142,7 +164,7 @@ export function LeadershipManager({
                   id="leader-role"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  placeholder="e.g., Director"
+                  placeholder="e.g., Director or Program Lead"
                   required
                 />
               </div>
@@ -242,7 +264,7 @@ export function LeadershipManager({
 
       <div className="space-y-4">
         <h2 className="text-xl font-semibold text-[var(--foreground)]">
-          Leadership Team ({members.length})
+          Directors &amp; Team ({members.length})
         </h2>
         <div className="grid gap-4 lg:grid-cols-2">
           {members.map((member) => {
@@ -271,6 +293,9 @@ export function LeadershipManager({
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant="accent">#{member.order}</Badge>
+                      <Badge variant="outline">
+                        {(member.category ?? "director") === "team" ? "Our Team" : "Director"}
+                      </Badge>
                       <Badge>{member.role}</Badge>
                     </div>
                     <h3 className="mt-1.5 text-base font-semibold text-[var(--foreground)]">

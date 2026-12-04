@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, ChevronDown } from "lucide-react";
+import { ArrowRight, Menu, ChevronDown, UserCheck, Building2 } from "lucide-react";
 import { QspireLogo } from "@/components/shared/QspireLogo";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,11 +31,11 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-xs">
-      <div className="site-container flex h-16 items-center justify-between gap-4 md:h-[72px] lg:h-20">
+      <div className="site-container flex min-h-[72px] items-center justify-between gap-4 py-2 md:min-h-[84px] lg:min-h-24">
         <QspireLogo />
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex xl:gap-6">
           <NavigationMenu>
             <NavigationMenuList>
               {MAIN_NAV.map((item) => {
@@ -101,7 +101,7 @@ export function Header() {
                       <Link
                         href={item.href}
                         className={cn(
-                          "inline-flex min-h-10 items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150",
+                          "inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors duration-150 xl:px-3.5",
                           "hover:bg-[var(--surface-accent)] hover:text-[var(--primary)]",
                           "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]",
                           isActive
@@ -118,9 +118,54 @@ export function Header() {
             </NavigationMenuList>
           </NavigationMenu>
 
-          <Button asChild size="sm">
-            <Link href="/contact">Get in Touch</Link>
-          </Button>
+          <div className="relative group flex items-center">
+            <Button
+              type="button"
+              size="sm"
+              className="h-10"
+              aria-haspopup="true"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <span>Register</span>
+                <ChevronDown
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                  aria-hidden="true"
+                />
+              </span>
+            </Button>
+            <div className="pointer-events-none invisible absolute right-0 top-full z-50 w-72 pt-2 opacity-0 transition-all duration-150 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-2 shadow-[0_12px_32px_rgb(25_0_108_/_12%)]">
+                <Link
+                  href="/register/candidate"
+                  className="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-[var(--surface-accent)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+                >
+                  <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--primary)]" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-semibold text-[var(--foreground)]">
+                      Candidate
+                    </p>
+                    <p className="text-xs text-[var(--muted-foreground)]">
+                      Employee Registration
+                    </p>
+                  </div>
+                </Link>
+                <Link
+                  href="/register/employer"
+                  className="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-[var(--surface-accent)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+                >
+                  <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--primary)]" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-semibold text-[var(--foreground)]">
+                      Employer Registration
+                    </p>
+                    <p className="text-xs text-[var(--muted-foreground)]">
+                      Company Hiring Enquiry
+                    </p>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Mobile Navigation Drawer */}
@@ -228,10 +273,18 @@ export function Header() {
                 </nav>
               </div>
 
-              <div className="mt-8 border-t border-[var(--border)] pt-6">
-                <Button asChild className="w-full">
-                  <Link href="/contact" onClick={() => setMobileOpen(false)}>
-                    Get in Touch
+              <div className="mt-8 space-y-2.5 border-t border-[var(--border)] pt-6">
+                <p className="px-1 font-mono text-xs font-medium uppercase tracking-[0.08em] text-[var(--brand-accent-text)]">
+                  Register
+                </p>
+                <Button asChild className="w-full justify-start">
+                  <Link href="/register/candidate" onClick={() => setMobileOpen(false)}>
+                    Candidate (Employee Registration)
+                  </Link>
+                </Button>
+                <Button asChild variant="secondary" className="w-full justify-start">
+                  <Link href="/register/employer" onClick={() => setMobileOpen(false)}>
+                    Employer Registration (Company)
                   </Link>
                 </Button>
               </div>
