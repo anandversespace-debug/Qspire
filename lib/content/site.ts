@@ -98,7 +98,6 @@ export const SERVICES_DROPDOWN: ServiceDropdownCategory[] = [
 
 export const FOOTER_QUICK_LINKS: NavItem[] = [
   { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
   { label: "Events", href: "/events" },
   { label: "Resources", href: "/resources" },
   { label: "Careers", href: "/careers" },
