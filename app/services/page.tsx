@@ -3,8 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { HOME_CONTENT } from "@/lib/content/home";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, seoConfig } from "@/lib/seo";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,8 +18,28 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ServicesOverviewPage() {
+  const baseUrl = seoConfig.url.replace(/\/+$/, "");
+  const servicesListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Qspire Techno Solutions Service Verticals",
+    description: HOME_CONTENT.servicesSection.subtitle,
+    itemListElement: HOME_CONTENT.servicesSection.items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "Service",
+        name: item.title,
+        description: item.description,
+        url: `${baseUrl}${item.href}`,
+        provider: { "@id": `${baseUrl}/#organization` },
+      },
+    })),
+  };
+
   return (
     <>
+      <JsonLd data={servicesListSchema} />
       <section className="border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="site-container py-14 sm:py-16 lg:py-20">
           <Breadcrumb

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { TRAININGS_CONTENT } from "@/lib/content/services";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { ServiceOverviewGrid } from "@/components/services/ServiceOverviewGrid";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -12,8 +13,16 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function TrainingsOverviewPage() {
+  const serviceSchema = buildServiceJsonLd({
+    name: "Technical & Skill-Based Trainings",
+    description: TRAININGS_CONTENT.hero.description,
+    path: "/services/trainings",
+    serviceType: "Educational & Technical Training",
+  });
+
   return (
     <div className="space-y-10">
+      <JsonLd data={serviceSchema} />
       <section className="space-y-4">
         <div className="relative aspect-[21/9] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
           <Image

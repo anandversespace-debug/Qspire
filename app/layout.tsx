@@ -76,23 +76,63 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const settings = await getSiteSettings();
+  const baseUrl = (settings.url || SITE_META.url).replace(/\/+$/, "");
 
   const organizationSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: settings.companyName,
-    url: settings.url,
-    email: settings.email,
-    telephone: settings.phone,
-    logo: `${settings.url}/qspire-logo.svg`,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: settings.address,
-      addressLocality: "Tirupati",
-      addressRegion: "Andhra Pradesh",
-      postalCode: "517501",
-      addressCountry: "IN",
-    },
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${baseUrl}/#organization`,
+        name: settings.companyName,
+        alternateName: settings.shortName || SITE_META.shortName,
+        url: baseUrl,
+        email: settings.email,
+        telephone: settings.phone,
+        logo: {
+          "@type": "ImageObject",
+          url: `${baseUrl}/qspire-logo.svg`,
+        },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: settings.address,
+          addressLocality: "Tirupati",
+          addressRegion: "Andhra Pradesh",
+          postalCode: "517501",
+          addressCountry: "IN",
+        },
+        areaServed: {
+          "@type": "Place",
+          name: "Tirupati, Andhra Pradesh, India",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          email: settings.email,
+          telephone: settings.phone,
+          availableLanguage: ["English"],
+        },
+        knowsAbout: [
+          "Product Development",
+          "Custom Software Development",
+          "Web and Mobile Application Development",
+          "Technical and Skill-Based Trainings",
+          "IT and Non-IT Placement Support",
+          "HR Services, Recruitment, Staffing, and Payroll",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${baseUrl}/#website`,
+        url: baseUrl,
+        name: settings.shortName || SITE_META.shortName,
+        description: seoConfig.defaultDescription,
+        inLanguage: "en-IN",
+        publisher: {
+          "@id": `${baseUrl}/#organization`,
+        },
+      },
+    ],
   };
 
   return (
@@ -104,6 +144,12 @@ export default async function RootLayout({
           crossOrigin="anonymous"
         />
         <link rel="dns-prefetch" href="https://www.google.com" />
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms.txt"
+          title="LLMs.txt"
+        />
       </head>
       <body className={`${geist.variable} ${mono.variable} antialiased`}>
         <JsonLd data={organizationSchema} />

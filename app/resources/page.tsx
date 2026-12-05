@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { RESOURCES_CONTENT } from "@/lib/content/pages";
 import { buildPageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,8 +18,22 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ResourcesPage() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: RESOURCES_CONTENT.faqs.items.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
     <>
+      <JsonLd data={faqSchema} />
       <section className="border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="site-container py-14 sm:py-16 lg:py-20">
           <Breadcrumb items={RESOURCES_CONTENT.breadcrumb} />

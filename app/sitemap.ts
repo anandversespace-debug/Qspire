@@ -3,13 +3,14 @@ import { getBlogPosts, getSiteSettings } from "@/lib/cms/store";
 import { getAllServiceRoutes } from "@/lib/content/service-navigation";
 import { getAllAboutRoutes } from "@/lib/content/about-navigation";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [settings, posts] = await Promise.all([
     getSiteSettings(),
     getBlogPosts(true),
   ]);
+  const baseUrl = settings.url.replace(/\/+$/, "");
 
   const staticRoutes = [
     "",
@@ -29,14 +30,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const baseEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
-    url: `${settings.url}${route}`,
+    url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : route.startsWith("/services") ? 0.8 : 0.7,
   }));
 
   const eventEntries: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${settings.url}/events/${post.slug}`,
+    url: `${baseUrl}/events/${post.slug}`,
     lastModified: new Date(post.updatedAt || post.publishedAt),
     changeFrequency: "monthly",
     priority: 0.7,

@@ -88,3 +88,28 @@ export function buildPageMetadata(params: {
       : {}),
   };
 }
+
+export function buildServiceJsonLd(params: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+}) {
+  const baseUrl = seoConfig.url.replace(/\/+$/, "");
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: params.name,
+    description: params.description,
+    serviceType: params.serviceType,
+    url: `${baseUrl}${params.path}`,
+    provider: {
+      "@id": `${baseUrl}/#organization`,
+    },
+    areaServed: {
+      "@type": "Country",
+      name: "India",
+    },
+  };
+}
