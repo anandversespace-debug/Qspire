@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { TRAININGS_CONTENT } from "@/lib/content/services";
 import { buildPageMetadata } from "@/lib/seo";
 import { Badge } from "@/components/ui/badge";
@@ -27,7 +26,7 @@ export default function TrainingsCommerceCoursesPage() {
         description={track.description}
         extendedDescription={track.extendedDescription}
         imageSrc="/services/trainings/commerce.png"
-        imageAlt="QSpire Techno Engineering Trainings"
+        imageAlt="QSpire Techno Commerce Courses"
         highlightsTitle="Key Learning Outcomes"
         highlights={track.highlights}
         whoItIsFor={track.whoItIsFor}

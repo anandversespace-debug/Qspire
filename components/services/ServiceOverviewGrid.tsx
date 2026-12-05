@@ -25,16 +25,18 @@ export function ServiceOverviewGrid({ category }: { category: ServiceCategorySlu
                 className="group block h-full rounded-xl focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
               >
                 <Card interactive className="h-full overflow-hidden">
-                  <div className="p-3 pb-0">
-                    <ServiceBannerImage
-                      src={item.imageSrc}
-                      alt={item.label}
-                      label={item.label}
-                      hint="16:9 Service Visual"
-                      aspectRatio="16/9"
-                      sizes="(max-width: 640px) 100vw, 420px"
-                    />
-                  </div>
+                  {item.imageSrc && (
+                    <div className="p-3 pb-0">
+                      <ServiceBannerImage
+                        src={item.imageSrc}
+                        alt={item.label}
+                        label={item.label}
+                        hint="16:9 Service Visual"
+                        aspectRatio="16/9"
+                        sizes="(max-width: 640px) 100vw, 420px"
+                      />
+                    </div>
+                  )}
                   <CardHeader>
                     <div className="flex items-center justify-between gap-2">
                       <CardTitle className="text-lg group-hover:text-[var(--primary)]">

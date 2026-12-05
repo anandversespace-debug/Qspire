@@ -66,6 +66,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Management Courses",
             href: "/services/trainings/management-courses",
             eyebrow: "Trainings · Learning Tracks",
+            imageSrc: "/services/trainings/management.png",
             description:
               "Practical management programs covering healthcare operations, construction planning and project coordination.",
           },
@@ -73,6 +74,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
             label: "Commerce Courses",
             href: "/services/trainings/commerce-courses",
             eyebrow: "Trainings · Learning Tracks",
+            imageSrc: "/services/trainings/commerce.png",
             description:
               "Accounting, GST compliance, financial record-keeping and business commerce workflows.",
           },
