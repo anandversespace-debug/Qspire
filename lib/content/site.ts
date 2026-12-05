@@ -31,10 +31,10 @@ export const MAIN_NAV: NavItem[] = [
 ];
 
 export const ABOUT_DROPDOWN: NavItem[] = [
-  { label: "Who We Are", href: "/about#who-we-are" },
-  { label: "Directors", href: "/about#directors" },
-  { label: "Our Team", href: "/about#our-team" },
-  { label: "Vision and Mission", href: "/about#vision-mission" },
+  { label: "Who We Are", href: "/about/who-we-are" },
+  { label: "Directors", href: "/about/directors" },
+  { label: "Our Team", href: "/about/our-team" },
+  { label: "Vision and Mission", href: "/about/vision-mission" },
 ];
 
 export const SERVICES_DROPDOWN: ServiceDropdownCategory[] = [

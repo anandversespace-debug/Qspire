@@ -28,11 +28,6 @@ export default function ApprenticeshipPage() {
           label: "Enquire About Apprenticeship",
           href: "/services/trainings/register?course=Apprenticeship",
         },
-        {
-          label: "View Learning Process",
-          href: "/services/trainings/process",
-          variant: "secondary",
-        },
       ]}
     />
   );

@@ -1,64 +1,58 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight, ListTree } from "lucide-react";
+import {
+  ABOUT_NAV_ITEMS,
+  resolveAboutPageMeta,
+} from "@/lib/content/about-navigation";
 import { cn } from "@/lib/utils";
 
-export interface AboutIndexItem {
-  id: string;
+const ALL_ITEMS = ABOUT_NAV_ITEMS;
+
+function AboutSidebarLink({
+  label,
+  href,
+  active,
+  onNavigate,
+}: {
   label: string;
   href: string;
-}
-
-export const ABOUT_INDEX_ITEMS: AboutIndexItem[] = [
-  { id: "who-we-are", label: "Who We Are", href: "#who-we-are" },
-  { id: "directors", label: "Directors", href: "#directors" },
-  { id: "our-team", label: "Our Team", href: "#our-team" },
-  { id: "vision-mission", label: "Vision and Mission", href: "#vision-mission" },
-  { id: "work-with-us", label: "Work With Us", href: "#work-with-us" },
-];
-
-function useActiveAboutSection() {
-  const [activeId, setActiveId] = React.useState<string>("who-we-are");
-
-  React.useEffect(() => {
-    const syncHash = () => {
-      const hash = window.location.hash.replace(/^#/, "");
-      if (hash && ABOUT_INDEX_ITEMS.some((item) => item.id === hash)) {
-        setActiveId(hash);
-      }
-    };
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-180px 0px -55% 0px", threshold: 0.05 }
-    );
-
-    for (const item of ABOUT_INDEX_ITEMS) {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
-    }
-
-    return () => {
-      window.removeEventListener("hashchange", syncHash);
-      observer.disconnect();
-    };
-  }, []);
-
-  return [activeId, setActiveId] as const;
+  active: boolean;
+  onNavigate?: () => void;
+}) {
+  return (
+    <Link
+      href={href}
+      onClick={onNavigate}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "group flex min-h-10 items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm transition-colors duration-150",
+        "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]",
+        active
+          ? "border-[var(--primary)]/20 bg-[var(--surface-accent)] font-semibold text-[var(--primary)]"
+          : "border-transparent font-medium text-[var(--foreground)]/85 hover:bg-[var(--surface)] hover:text-[var(--primary)]"
+      )}
+    >
+      <span className="leading-snug break-words">{label}</span>
+      <ChevronRight
+        className={cn(
+          "h-3.5 w-3.5 shrink-0 transition-opacity",
+          active
+            ? "text-[var(--primary)] opacity-100"
+            : "text-[var(--muted-foreground)] opacity-0 group-hover:opacity-60"
+        )}
+        aria-hidden="true"
+      />
+    </Link>
+  );
 }
 
 export function AboutSidebar() {
-  const [activeId, setActiveId] = useActiveAboutSection();
+  const pathname = usePathname();
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
 
   return (
     <aside
@@ -73,36 +67,15 @@ export function AboutSidebar() {
         </div>
 
         <ul className="space-y-1">
-          {ABOUT_INDEX_ITEMS.map((item) => {
-            const active = activeId === item.id;
-            return (
-              <li key={item.id}>
-                <a
-                  href={item.href}
-                  onClick={() => setActiveId(item.id)}
-                  aria-current={active ? "location" : undefined}
-                  className={cn(
-                    "group flex min-h-10 items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm transition-colors duration-150",
-                    "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]",
-                    active
-                      ? "border-[var(--primary)]/20 bg-[var(--surface-accent)] font-semibold text-[var(--primary)]"
-                      : "border-transparent font-medium text-[var(--foreground)]/85 hover:bg-[var(--surface)] hover:text-[var(--primary)]"
-                  )}
-                >
-                  <span className="leading-snug break-words">{item.label}</span>
-                  <ChevronRight
-                    className={cn(
-                      "h-3.5 w-3.5 shrink-0 transition-opacity",
-                      active
-                        ? "text-[var(--primary)] opacity-100"
-                        : "text-[var(--muted-foreground)] opacity-0 group-hover:opacity-60"
-                    )}
-                    aria-hidden="true"
-                  />
-                </a>
-              </li>
-            );
-          })}
+          {ALL_ITEMS.map((item) => (
+            <li key={item.href}>
+              <AboutSidebarLink
+                label={item.label}
+                href={item.href}
+                active={normalizedPath === item.href}
+              />
+            </li>
+          ))}
         </ul>
       </nav>
     </aside>
@@ -110,11 +83,10 @@ export function AboutSidebar() {
 }
 
 export function AboutMobileNavigation() {
-  const [activeId, setActiveId] = useActiveAboutSection();
+  const pathname = usePathname();
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+  const meta = resolveAboutPageMeta(pathname);
   const [open, setOpen] = React.useState(false);
-
-  const activeItem =
-    ABOUT_INDEX_ITEMS.find((item) => item.id === activeId) ?? ABOUT_INDEX_ITEMS[0];
 
   return (
     <div className="mb-8 lg:hidden">
@@ -131,7 +103,7 @@ export function AboutMobileNavigation() {
             <span className="mr-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--brand-accent-text)]">
               About
             </span>
-            <span className="font-semibold">{activeItem.label}</span>
+            <span className="font-semibold">{meta.title}</span>
           </span>
         </span>
         <ChevronDown
@@ -150,29 +122,16 @@ export function AboutMobileNavigation() {
           className="mt-2 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4"
         >
           <ul className="space-y-1">
-            {ABOUT_INDEX_ITEMS.map((item) => {
-              const active = activeId === item.id;
-              return (
-                <li key={item.id}>
-                  <a
-                    href={item.href}
-                    onClick={() => {
-                      setActiveId(item.id);
-                      setOpen(false);
-                    }}
-                    className={cn(
-                      "flex min-h-10 items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm transition-colors",
-                      active
-                        ? "border-[var(--primary)]/20 bg-[var(--surface-accent)] font-semibold text-[var(--primary)]"
-                        : "border-transparent font-medium text-[var(--foreground)]/85 hover:bg-[var(--surface)] hover:text-[var(--primary)]"
-                    )}
-                  >
-                    <span>{item.label}</span>
-                    <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" aria-hidden="true" />
-                  </a>
-                </li>
-              );
-            })}
+            {ALL_ITEMS.map((item) => (
+              <li key={item.href}>
+                <AboutSidebarLink
+                  label={item.label}
+                  href={item.href}
+                  active={normalizedPath === item.href}
+                  onNavigate={() => setOpen(false)}
+                />
+              </li>
+            ))}
           </ul>
         </nav>
       )}

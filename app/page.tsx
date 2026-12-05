@@ -21,35 +21,37 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="brand-dark relative flex min-h-[500px] items-center justify-center overflow-hidden border-b border-white/10 sm:min-h-[560px] lg:min-h-[620px]">
-        <HeroCarousel slides={heroSlides} />
-        <div className="site-container relative z-10 py-16 sm:py-20 lg:py-24">
-          <Reveal
-            immediate
-            className="mx-auto flex w-full max-w-[900px] flex-col items-center justify-center space-y-6 text-center"
-          >
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-[#f0b98c]">
-              {cmsContent.homeHeroEyebrow}
-            </p>
-            <h1 className="display-heading text-center text-white">
-              {cmsContent.homeHeroHeading}
-            </h1>
-            <p className="mx-auto max-w-[680px] text-center text-base text-white/85 sm:text-lg">
-              {cmsContent.homeHeroDescription}
-            </p>
-            <div className="flex w-full flex-wrap items-center justify-center gap-4 pt-2">
-              <Button asChild variant="accent" size="lg">
-                <Link href={HOME_CONTENT.hero.primaryCta.href}>
-                  {HOME_CONTENT.hero.primaryCta.label}
-                </Link>
-              </Button>
-              <Button asChild variant="darkOutline" size="lg">
-                <Link href={HOME_CONTENT.hero.secondaryCta.href}>
-                  {HOME_CONTENT.hero.secondaryCta.label}
-                </Link>
-              </Button>
+      <section className="border-b border-[var(--border)] bg-[var(--background)]">
+        <div className="site-container site-section">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <Reveal immediate className="space-y-6 text-left lg:col-span-6">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-[var(--brand-accent-text)]">
+                {cmsContent.homeHeroEyebrow}
+              </p>
+              <h1 className="text-[34px] font-bold leading-[1.1] tracking-[-0.04em] text-[var(--foreground)] sm:text-[44px] xl:text-[54px]">
+                {cmsContent.homeHeroHeading}
+              </h1>
+              <p className="max-w-[600px] text-base text-[var(--muted-foreground)] sm:text-lg">
+                {cmsContent.homeHeroDescription}
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Button asChild size="lg">
+                  <Link href={HOME_CONTENT.hero.primaryCta.href}>
+                    {HOME_CONTENT.hero.primaryCta.label}
+                  </Link>
+                </Button>
+                <Button asChild variant="secondary" size="lg">
+                  <Link href={HOME_CONTENT.hero.secondaryCta.href}>
+                    {HOME_CONTENT.hero.secondaryCta.label}
+                  </Link>
+                </Button>
+              </div>
+            </Reveal>
+
+            <div className="min-w-0 lg:col-span-6">
+              <HeroCarousel slides={heroSlides} />
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 

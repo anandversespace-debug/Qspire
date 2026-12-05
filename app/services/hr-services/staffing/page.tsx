@@ -25,7 +25,6 @@ export default function HrStaffingPage() {
       engagementNote={item.engagementNote}
       ctas={[
         { label: "Submit Staffing Enquiry", href: "/services/hr-services/enquiry" },
-        { label: "View HR Process", href: "/services/hr-services/process", variant: "secondary" },
       ]}
     />
   );

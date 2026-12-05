@@ -51,6 +51,8 @@ export async function PUT(request: Request) {
     const saved = await savePageContent(parsed.data);
     revalidatePath("/");
     revalidatePath("/about");
+    revalidatePath("/about/who-we-are");
+    revalidatePath("/about/vision-mission");
     revalidatePath("/careers");
     return NextResponse.json({ ok: true, content: saved });
   } catch (err) {

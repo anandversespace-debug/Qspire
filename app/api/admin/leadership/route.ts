@@ -109,6 +109,8 @@ export async function POST(request: Request) {
     await createLeadershipMember(member);
     revalidatePath("/");
     revalidatePath("/about");
+    revalidatePath("/about/directors");
+    revalidatePath("/about/our-team");
     return NextResponse.json({ ok: true, member }, { status: 201 });
   } catch (err) {
     if (uploadedKey) {
@@ -191,6 +193,8 @@ export async function PUT(request: Request) {
 
     revalidatePath("/");
     revalidatePath("/about");
+    revalidatePath("/about/directors");
+    revalidatePath("/about/our-team");
     return NextResponse.json({ ok: true, member: updated });
   } catch (err) {
     if (uploadedKey) {
@@ -219,6 +223,8 @@ export async function DELETE(request: Request) {
     }
     revalidatePath("/");
     revalidatePath("/about");
+    revalidatePath("/about/directors");
+    revalidatePath("/about/our-team");
     return NextResponse.json({ ok: true });
   } catch (err) {
     return handleApiError(err, "DELETE /api/admin/leadership");

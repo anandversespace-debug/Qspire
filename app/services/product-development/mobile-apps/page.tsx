@@ -25,7 +25,6 @@ export default function ProductMobileAppsPage() {
       engagementNote={item.engagementNote}
       ctas={[
         { label: "Request a Project Consultation", href: "/services/product-development/enquiry" },
-        { label: "Development Process", href: "/services/product-development/process", variant: "secondary" },
       ]}
     />
   );

@@ -105,13 +105,6 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
         groupLabel: "Getting Started",
         items: [
           {
-            label: "Process & FAQs",
-            href: "/services/trainings/process",
-            eyebrow: "Trainings · Process & FAQs",
-            description:
-              "How enrollment works from program selection to practice, plus answers to common questions.",
-          },
-          {
             label: "Register Interest",
             href: "/services/trainings/register",
             eyebrow: "Trainings · Registration",
@@ -173,15 +166,8 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
         ],
       },
       {
-        groupLabel: "Process & Registration",
+        groupLabel: "Registration",
         items: [
-          {
-            label: "Process & FAQs",
-            href: "/services/placements/process",
-            eyebrow: "Placements · Process & FAQs",
-            description:
-              "Step-by-step placement workflow, eligibility expectations and frequently asked questions.",
-          },
           {
             label: "Candidate Registration",
             href: "/services/placements/candidate-registration",
@@ -245,13 +231,6 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
       {
         groupLabel: "Engagement",
         items: [
-          {
-            label: "Process & FAQs",
-            href: "/services/hr-services/process",
-            eyebrow: "HR Services · Process & FAQs",
-            description:
-              "How we scope and deliver HR engagements, plus answers to common business questions.",
-          },
           {
             label: "Business Enquiry",
             href: "/services/hr-services/enquiry",
@@ -322,15 +301,8 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
         ],
       },
       {
-        groupLabel: "Delivery & Enquiry",
+        groupLabel: "Enquiry",
         items: [
-          {
-            label: "Process & FAQs",
-            href: "/services/product-development/process",
-            eyebrow: "Product Development · Process & FAQs",
-            description:
-              "Our five-stage delivery lifecycle from discovery to maintenance, plus common questions.",
-          },
           {
             label: "Discuss Your Project",
             href: "/services/product-development/enquiry",

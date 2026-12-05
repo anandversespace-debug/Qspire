@@ -105,6 +105,26 @@ export default async function ContactPage() {
           </div>
         </div>
       </section>
+
+      <section className="site-section border-t border-[var(--border)] bg-[var(--surface)]">
+        <div className="site-container space-y-6">
+          <SectionHeading
+            index="03"
+            heading="Find Us on Google Maps"
+            description={settings.address}
+          />
+          <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3685.9729490836353!2d79.35152219999999!3d13.606245800000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb2b5999654154b%3A0xc2b6139d1c10d856!2sQspire%20Group%20of%20Companies!5e1!3m2!1sen!2sin!4v1796445113147!5m2!1sen!2sin"
+              title="Qspire Group of Companies — Tirupati Office Location"
+              className="h-[340px] w-full border-0 sm:h-[420px] lg:h-[450px]"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        </div>
+      </section>
     </>
   );
 }

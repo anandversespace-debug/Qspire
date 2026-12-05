@@ -25,7 +25,6 @@ export default function HrPayrollPage() {
       engagementNote={item.engagementNote}
       ctas={[
         { label: "Discuss Payroll Support", href: "/services/hr-services/enquiry" },
-        { label: "View HR Process", href: "/services/hr-services/process", variant: "secondary" },
       ]}
     />
   );

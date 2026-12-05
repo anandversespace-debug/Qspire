@@ -25,7 +25,6 @@ export default function ProductMaintenancePage() {
       engagementNote={item.engagementNote}
       ctas={[
         { label: "Discuss Maintenance Support", href: "/services/product-development/enquiry" },
-        { label: "Development Process", href: "/services/product-development/process", variant: "secondary" },
       ]}
     />
   );

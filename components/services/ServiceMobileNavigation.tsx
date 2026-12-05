@@ -21,6 +21,7 @@ export function ServiceMobileNavigation({
   const config = SERVICE_NAVIGATION_CONFIG[category];
   const meta = resolveServicePageMeta(category, pathname);
   const [open, setOpen] = React.useState(false);
+  const allItems = config.groups.flatMap((group) => group.items);
 
   return (
     <div className="mb-8 lg:hidden">
@@ -53,36 +54,28 @@ export function ServiceMobileNavigation({
         <nav
           id={`mobile-service-nav-${category}`}
           aria-label={`${config.title} mobile navigation`}
-          className="mt-2 space-y-4 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4"
+          className="mt-2 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4"
         >
-          <ServiceSidebarItem
-            label={config.overview.label}
-            href={config.overview.href}
-            active={normalizedPath === config.overview.href}
-            onNavigate={() => setOpen(false)}
-          />
-
-          {config.groups.map((group, idx) => (
-            <div key={group.groupLabel || idx} className="space-y-1.5 border-t border-[var(--border)] pt-3">
-              {group.groupLabel && (
-                <p className="px-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
-                  {group.groupLabel}
-                </p>
-              )}
-              <ul className="space-y-1">
-                {group.items.map((item) => (
-                  <li key={item.href}>
-                    <ServiceSidebarItem
-                      label={item.label}
-                      href={item.href}
-                      active={normalizedPath === item.href}
-                      onNavigate={() => setOpen(false)}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <ul className="space-y-1">
+            <li>
+              <ServiceSidebarItem
+                label={config.overview.label}
+                href={config.overview.href}
+                active={normalizedPath === config.overview.href}
+                onNavigate={() => setOpen(false)}
+              />
+            </li>
+            {allItems.map((item) => (
+              <li key={item.href}>
+                <ServiceSidebarItem
+                  label={item.label}
+                  href={item.href}
+                  active={normalizedPath === item.href}
+                  onNavigate={() => setOpen(false)}
+                />
+              </li>
+            ))}
+          </ul>
         </nav>
       )}
     </div>

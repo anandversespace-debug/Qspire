@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getBlogPosts, getSiteSettings } from "@/lib/cms/store";
 import { getAllServiceRoutes } from "@/lib/content/service-navigation";
+import { getAllAboutRoutes } from "@/lib/content/about-navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes = [
     "",
-    "/about",
+    ...getAllAboutRoutes(),
     "/services",
     ...getAllServiceRoutes(),
     "/careers",

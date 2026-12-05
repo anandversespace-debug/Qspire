@@ -28,11 +28,6 @@ export default function OnJobTrainingPage() {
           label: "Enquire About On Job Training",
           href: "/services/trainings/register?course=On%20Job%20Training",
         },
-        {
-          label: "View Learning Process",
-          href: "/services/trainings/process",
-          variant: "secondary",
-        },
       ]}
     />
   );

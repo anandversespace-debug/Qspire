@@ -77,7 +77,7 @@ export function HeroCarousel({ slides }: { slides?: HeroSlideItem[] }) {
 
   return (
     <div
-      className="absolute inset-0 z-0 overflow-hidden"
+      className="relative w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_12px_32px_rgb(25_0_108_/_8%)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -86,32 +86,36 @@ export function HeroCarousel({ slides }: { slides?: HeroSlideItem[] }) {
       aria-roledescription="carousel"
       aria-label="QSpire Techno campus and building showcase"
     >
-      {resolvedSlides.map((slide, idx) => {
-        const isActive = idx === safeIndex;
-        return (
-          <div
-            key={slide.id}
-            aria-hidden={!isActive}
-            className={cn(
-              "absolute inset-0 transition-opacity duration-700",
-              isActive ? "opacity-100" : "pointer-events-none opacity-0"
-            )}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={slide.src}
-              alt={slide.alt}
-              className="h-full w-full object-cover"
-            />
-          </div>
-        );
-      })}
-
-      {/* Dark brand scrim for readable foreground text */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#100047]/80 via-[#19006c]/75 to-[#100047]/88"
-        aria-hidden="true"
-      />
+      <div className="relative aspect-[16/10] w-full sm:aspect-[16/10]">
+        {resolvedSlides.map((slide, idx) => {
+          const isActive = idx === safeIndex;
+          return (
+            <div
+              key={slide.id}
+              aria-hidden={!isActive}
+              className={cn(
+                "absolute inset-0 transition-opacity duration-700",
+                isActive ? "opacity-100" : "pointer-events-none opacity-0"
+              )}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#100047]/85 via-[#100047]/40 to-transparent px-5 py-4 text-left sm:px-6">
+                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#f0b98c]">
+                  0{idx + 1} / 0{resolvedSlides.length}
+                </p>
+                <p className="text-sm font-medium text-white sm:text-base">
+                  {slide.caption}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
 
       {resolvedSlides.length > 1 && (
         <>
@@ -119,7 +123,7 @@ export function HeroCarousel({ slides }: { slides?: HeroSlideItem[] }) {
             type="button"
             onClick={goPrev}
             aria-label="Previous building slide"
-            className="absolute left-3 top-1/2 z-20 -translate-y-1/2 hidden h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#100047]/60 text-white backdrop-blur-xs transition-colors hover:bg-[#19006c] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#f0b98c] sm:inline-flex cursor-pointer"
+            className="absolute left-3 top-1/2 z-20 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#100047]/65 text-white backdrop-blur-xs transition-colors hover:bg-[#19006c] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#f0b98c] cursor-pointer"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -128,12 +132,12 @@ export function HeroCarousel({ slides }: { slides?: HeroSlideItem[] }) {
             type="button"
             onClick={goNext}
             aria-label="Next building slide"
-            className="absolute right-3 top-1/2 z-20 -translate-y-1/2 hidden h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#100047]/60 text-white backdrop-blur-xs transition-colors hover:bg-[#19006c] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#f0b98c] sm:inline-flex cursor-pointer"
+            className="absolute right-3 top-1/2 z-20 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#100047]/65 text-white backdrop-blur-xs transition-colors hover:bg-[#19006c] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#f0b98c] cursor-pointer"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
+          <div className="absolute bottom-4 right-5 z-20 flex items-center gap-2">
             {resolvedSlides.map((slide, idx) => (
               <button
                 key={slide.id}
@@ -145,7 +149,7 @@ export function HeroCarousel({ slides }: { slides?: HeroSlideItem[] }) {
                   "h-2.5 rounded-full transition-all cursor-pointer",
                   idx === safeIndex
                     ? "w-6 bg-[#dd8540]"
-                    : "w-2.5 bg-white/50 hover:bg-white/85"
+                    : "w-2.5 bg-white/55 hover:bg-white/85"
                 )}
               />
             ))}

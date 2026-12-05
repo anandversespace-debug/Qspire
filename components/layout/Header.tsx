@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, Menu, ChevronDown, UserCheck, Building2, Phone, Mail } from "lucide-react";
 import { QspireLogo } from "@/components/shared/QspireLogo";
 import { Button } from "@/components/ui/button";
@@ -27,6 +27,7 @@ import { cn } from "@/lib/utils";
 
 export function Header({ settings }: { settings?: SiteSettingsData }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [expandedService, setExpandedService] = React.useState<string | null>(null);
   const [expandedAbout, setExpandedAbout] = React.useState(false);
@@ -75,6 +76,7 @@ export function Header({ settings }: { settings?: SiteSettingsData }) {
                   return (
                     <NavigationMenuItem key={item.href}>
                       <NavigationMenuTrigger
+                        onClick={() => router.push("/about/who-we-are")}
                         className={cn(isActive && "text-[var(--primary)] font-semibold")}
                       >
                         About
@@ -103,6 +105,7 @@ export function Header({ settings }: { settings?: SiteSettingsData }) {
                   return (
                     <NavigationMenuItem key={item.href}>
                       <NavigationMenuTrigger
+                        onClick={() => router.push("/services")}
                         className={cn(isActive && "text-[var(--primary)] font-semibold")}
                       >
                         Services
@@ -250,7 +253,7 @@ export function Header({ settings }: { settings?: SiteSettingsData }) {
                         <div key={item.href} className="border-b border-[var(--border)] py-2">
                           <div className="flex items-center justify-between">
                             <Link
-                              href="/about"
+                              href="/about/who-we-are"
                               onClick={() => setMobileOpen(false)}
                               className="flex-1 rounded-lg px-3 py-2.5 text-base font-semibold text-[var(--foreground)] hover:bg-[var(--surface-accent)] hover:text-[var(--primary)]"
                             >

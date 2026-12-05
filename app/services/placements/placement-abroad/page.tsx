@@ -28,11 +28,6 @@ export default function PlacementsAbroadPage() {
           label: "Submit Candidate Profile",
           href: "/services/placements/candidate-registration",
         },
-        {
-          label: "View Placement Process",
-          href: "/services/placements/process",
-          variant: "secondary",
-        },
       ]}
     />
   );

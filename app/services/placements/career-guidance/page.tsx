@@ -28,11 +28,6 @@ export default function PlacementsCareerGuidancePage() {
           label: "Register for Career Guidance",
           href: "/services/placements/candidate-registration",
         },
-        {
-          label: "View Placement Process",
-          href: "/services/placements/process",
-          variant: "secondary",
-        },
       ]}
     />
   );
