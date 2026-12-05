@@ -27,7 +27,7 @@ export function PublicShell({
       >
         Skip to main content
       </a>
-      <Header />
+      <Header settings={settings} />
       <main id="main-content" className="flex-1">
         {children}
       </main>

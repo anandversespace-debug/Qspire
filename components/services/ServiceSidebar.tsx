@@ -24,7 +24,7 @@ export function ServiceSidebar({ category }: { category: ServiceCategorySlug }) 
   return (
     <aside
       aria-label={`${config.title} navigation`}
-      className="hidden lg:block lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-1"
+      className="hidden lg:block lg:sticky lg:top-[164px] lg:max-h-[calc(100vh-11rem)] lg:overflow-y-auto lg:pr-1"
     >
       <nav className="space-y-5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
         <div className="border-b border-[var(--border)] pb-3">

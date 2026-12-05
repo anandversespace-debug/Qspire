@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, ChevronDown, UserCheck, Building2 } from "lucide-react";
+import { ArrowRight, Menu, ChevronDown, UserCheck, Building2, Phone, Mail } from "lucide-react";
 import { QspireLogo } from "@/components/shared/QspireLogo";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,16 +21,42 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { MAIN_NAV, SERVICES_DROPDOWN } from "@/lib/content/site";
+import { CONTACT_DETAILS, MAIN_NAV, SERVICES_DROPDOWN } from "@/lib/content/site";
+import type { SiteSettingsData } from "@/lib/cms/store";
 import { cn } from "@/lib/utils";
 
-export function Header() {
+export function Header({ settings }: { settings?: SiteSettingsData }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [expandedService, setExpandedService] = React.useState<string | null>(null);
 
+  const phone = settings?.phone || CONTACT_DETAILS.phone;
+  const phoneHref = settings?.phoneHref || CONTACT_DETAILS.phoneHref;
+  const email = settings?.email || CONTACT_DETAILS.email;
+
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-xs">
+      {/* Contact Information Top Bar */}
+      <div className="w-full border-b border-white/10 bg-[var(--primary)] text-white">
+        <div className="site-container flex min-h-9 flex-wrap items-center justify-center gap-x-4 gap-y-1 py-1.5 text-xs font-medium">
+          <a
+            href={phoneHref}
+            className="inline-flex items-center gap-1.5 text-white/95 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f0b98c]"
+          >
+            <Phone className="h-3.5 w-3.5 shrink-0 text-[#f0b98c]" aria-hidden="true" />
+            <span>{phone}</span>
+          </a>
+          <span className="hidden h-3.5 w-px bg-white/25 sm:inline-block" aria-hidden="true" />
+          <a
+            href={`mailto:${email}`}
+            className="inline-flex items-center gap-1.5 text-white/95 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f0b98c]"
+          >
+            <Mail className="h-3.5 w-3.5 shrink-0 text-[#f0b98c]" aria-hidden="true" />
+            <span>{email}</span>
+          </a>
+        </div>
+      </div>
+
       <div className="site-container flex min-h-[84px] items-center justify-between gap-4 py-2 md:min-h-[96px] lg:min-h-[112px]">
         <QspireLogo />
 
