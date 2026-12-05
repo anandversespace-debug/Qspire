@@ -43,11 +43,12 @@ export const SERVICES_DROPDOWN: ServiceDropdownCategory[] = [
     slug: "trainings",
     href: "/services/trainings",
     description:
-      "Engineering and sciences programs, on-job training, skill-based courses and apprenticeships.",
+      "Engineering, science, management and commerce courses, on-job training, skill-based courses and apprenticeships.",
     subItems: [
-      { label: "Engineering", href: "/services/trainings/engineering" },
-      { label: "Sciences", href: "/services/trainings/sciences" },
-      { label: "Courses", href: "/services/trainings/courses" },
+      { label: "Engineering Courses", href: "/services/trainings/engineering" },
+      { label: "Science Courses", href: "/services/trainings/sciences" },
+      { label: "Management Courses", href: "/services/trainings/management-courses" },
+      { label: "Commerce Courses", href: "/services/trainings/commerce-courses" },
       { label: "On Job Training", href: "/services/trainings/on-job-training" },
       { label: "Skill Based Courses", href: "/services/trainings/skill-based-courses" },
       { label: "Apprenticeship", href: "/services/trainings/apprenticeship" },

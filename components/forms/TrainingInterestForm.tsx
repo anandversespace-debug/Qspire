@@ -18,6 +18,8 @@ type FormValues = z.input<typeof trainingInterestSchema>;
 
 const COURSE_OPTIONS = [
   ...TRAININGS_CONTENT.courses.map((c) => c.title),
+  "Management Courses",
+  "Commerce Courses",
   "On Job Training",
   "Skill Based Courses",
   "Apprenticeship",

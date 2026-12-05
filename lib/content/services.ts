@@ -172,11 +172,11 @@ export const TRAININGS_CONTENT = {
   tracks: [
     {
       id: "engineering",
-      title: "Engineering",
+      title: "Engineering Courses",
       description:
         "Explore software, construction, architecture, electronics and automation-related learning paths. Programs help learners understand tools and concepts used in professional environments.",
       extendedDescription:
-        "Our Engineering track bridges academic theory and practical industry workflows. Learners work through structured concepts in cloud infrastructure, building information modeling (BIM), construction coordination, and industrial automation/VLSI so they can speak confidently about real tools and project deliverables.",
+        "Our Engineering Courses bridge academic theory and practical industry workflows. Learners work through structured concepts in cloud infrastructure, building information modeling (BIM), construction coordination, and industrial automation/VLSI so they can speak confidently about real tools and project deliverables.",
       highlights: [
         "Hands-on exposure to industry-relevant software, workflows, and terminology",
         "Structured guidance from fundamentals to applied case scenarios",
@@ -188,19 +188,51 @@ export const TRAININGS_CONTENT = {
     },
     {
       id: "sciences",
-      title: "Sciences",
+      title: "Science Courses",
       description:
         "Explore data, clinical research and healthcare-related subjects. Develop foundational knowledge and understand how it applies to real situations.",
       extendedDescription:
-        "Our Sciences track is designed for learners interested in data analysis, clinical research documentation, medical terminology, and healthcare operations. Each program emphasizes clarity, ethical awareness, and practical understanding of how scientific and healthcare teams operate.",
+        "Our Science Courses are designed for learners interested in data analysis, clinical research documentation, medical terminology, and healthcare operations. Each program emphasizes clarity, ethical awareness, and practical understanding of how scientific and healthcare teams operate.",
       highlights: [
-        "Foundational training in Data Science, Medical Terminology, and Healthcare Management",
+        "Foundational training in Data Science, Medical Terminology, and Clinical Research",
         "Practical exercises focused on organizing, interpreting, and documenting information",
-        "Clear orientation on clinical research workflows and healthcare administration",
+        "Clear orientation on clinical research workflows and healthcare data",
         "Supportive mentoring to help science graduates transition into industry roles",
       ],
       whoItIsFor:
-        "Life sciences, pharmacy, healthcare, and analytical graduates preparing for data or healthcare-sector careers.",
+        "Life sciences, pharmacy, healthcare, and analytical graduates preparing for data or scientific-sector careers.",
+    },
+    {
+      id: "management-courses",
+      title: "Management Courses",
+      description:
+        "Build practical management and coordination capabilities across healthcare administration, construction planning, and business operations.",
+      extendedDescription:
+        "Our Management Courses focus on real-world operational coordination, resource planning, and service delivery management. Learners develop structured thinking around scheduling, team coordination, documentation, and organizational workflows.",
+      highlights: [
+        "Practical grounding in Healthcare Management and Construction Management",
+        "Resource planning, scheduling, and cross-team coordination workflows",
+        "Case-based exercises reflecting real operational decision-making",
+        "Preparation for supervisory, coordinator, and management-trainee roles",
+      ],
+      whoItIsFor:
+        "Graduates, aspiring coordinators, and working professionals seeking structured management and operational skills.",
+    },
+    {
+      id: "commerce-courses",
+      title: "Commerce Courses",
+      description:
+        "Develop job-ready accounting, GST compliance, and financial record-keeping skills for modern business and finance teams.",
+      extendedDescription:
+        "Our Commerce Courses equip learners with practical accounting and taxation workflows used daily by businesses—covering Tally with GST, ledger management, invoicing, and statutory record-keeping.",
+      highlights: [
+        "Hands-on accounting workflows with Tally and GST record-keeping",
+        "Practical training on invoicing, ledgers, reconciliation, and tax compliance",
+        "Clear understanding of day-to-day commercial and finance documentation",
+        "Guided exercises designed for accounts, billing, and finance support roles",
+      ],
+      whoItIsFor:
+        "Commerce graduates, accounting aspirants, and business learners preparing for finance and accounts roles.",
     },
   ],
   coursesNote:

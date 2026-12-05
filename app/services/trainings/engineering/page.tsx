@@ -6,9 +6,9 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { ServiceDetailView } from "@/components/services/ServiceDetailView";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Engineering Trainings",
+  title: "Engineering Courses",
   description:
-    "Explore software, construction, architecture, electronics and automation-related engineering learning paths at Qspire.",
+    "Explore software, construction, architecture, electronics and automation-related engineering courses at QSpire Techno.",
   path: "/services/trainings/engineering",
 });
 
@@ -27,7 +27,7 @@ export default function TrainingsEngineeringPage() {
   return (
     <div className="space-y-10">
       <ServiceDetailView
-        title={`${track.title} Track`}
+        title={track.title}
         description={track.description}
         extendedDescription={track.extendedDescription}
         imageSrc="/services/trainings/engineering.png"
@@ -37,7 +37,6 @@ export default function TrainingsEngineeringPage() {
         whoItIsFor={track.whoItIsFor}
         ctas={[
           { label: "Register Your Interest", href: "/services/trainings/register" },
-          { label: "View All Courses", href: "/services/trainings/courses", variant: "secondary" },
         ]}
       />
 

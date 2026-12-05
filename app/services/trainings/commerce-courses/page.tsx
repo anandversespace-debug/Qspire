@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { TRAININGS_CONTENT } from "@/lib/content/services";
+import { buildPageMetadata } from "@/lib/seo";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ServiceDetailView } from "@/components/services/ServiceDetailView";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Commerce Courses",
+  description:
+    "Explore job-ready commerce and accounting courses including Tally with GST and financial record-keeping at QSpire Techno.",
+  path: "/services/trainings/commerce-courses",
+});
+
+const COMMERCE_COURSES = TRAININGS_CONTENT.courses.filter((c) =>
+  ["Tally with GST"].includes(c.title)
+);
+
+export default function TrainingsCommerceCoursesPage() {
+  const track = TRAININGS_CONTENT.tracks[3];
+
+  return (
+    <div className="space-y-10">
+      <ServiceDetailView
+        title={track.title}
+        description={track.description}
+        extendedDescription={track.extendedDescription}
+        imageSrc="/services/trainings/commerce.png"
+        imageAlt="QSpire Techno Engineering Trainings"
+        highlightsTitle="Key Learning Outcomes"
+        highlights={track.highlights}
+        whoItIsFor={track.whoItIsFor}
+        ctas={[
+          {
+            label: "Register Your Interest",
+            href: "/services/trainings/register?course=Commerce%20Courses",
+          },
+        ]}
+      />
+
+      <section className="space-y-4 border-t border-[var(--border)] pt-8">
+        <h3 className="text-xl font-semibold tracking-tight text-[var(--foreground)]">
+          Related Commerce Courses
+        </h3>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {COMMERCE_COURSES.map((course) => (
+            <Card key={course.title} className="bg-[var(--surface)]">
+              <CardHeader>
+                <div className="mb-1">
+                  <Badge variant="accent">{course.duration}</Badge>
+                </div>
+                <CardTitle className="text-lg">{course.title}</CardTitle>
+                <CardDescription className="pt-1">{course.summary}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

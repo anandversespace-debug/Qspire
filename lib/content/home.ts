@@ -15,8 +15,14 @@ export const HOME_CONTENT = {
       {
         title: "Trainings",
         description:
-          "Develop practical knowledge through engineering and sciences programs, on-job training, skill-based courses and apprenticeships that connect learning with real work.",
-        offerings: ["Engineering", "Sciences", "On Job Training", "Skill Based Courses", "Apprenticeship"],
+          "Develop practical knowledge through engineering, science, management and commerce courses, on-job training and apprenticeships.",
+        offerings: [
+          "Engineering Courses",
+          "Science Courses",
+          "Management Courses",
+          "Commerce Courses",
+          "On Job Training",
+        ],
         ctaLabel: "Explore Trainings",
         href: "/services/trainings",
         imageSrc: "/services/training.png",

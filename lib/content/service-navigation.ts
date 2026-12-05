@@ -47,7 +47,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
         groupLabel: "Learning Tracks",
         items: [
           {
-            label: "Engineering",
+            label: "Engineering Courses",
             href: "/services/trainings/engineering",
             eyebrow: "Trainings · Learning Tracks",
             imageSrc: "/services/trainings/engineering.png",
@@ -55,7 +55,7 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
               "Software, construction, architecture, electronics and automation-related learning paths.",
           },
           {
-            label: "Sciences",
+            label: "Science Courses",
             href: "/services/trainings/sciences",
             eyebrow: "Trainings · Learning Tracks",
             imageSrc: "/services/trainings/sciences.png",
@@ -63,12 +63,18 @@ export const SERVICE_NAVIGATION_CONFIG: Record<
               "Data science, clinical research and healthcare-related foundational programs.",
           },
           {
-            label: "Courses",
-            href: "/services/trainings/courses",
-            eyebrow: "Trainings · Curriculum",
-            imageSrc: "/services/trainings/courses.png",
+            label: "Management Courses",
+            href: "/services/trainings/management-courses",
+            eyebrow: "Trainings · Learning Tracks",
             description:
-              "Explore all eight documented three-to-four-month training programs across engineering and sciences.",
+              "Practical management programs covering healthcare operations, construction planning and project coordination.",
+          },
+          {
+            label: "Commerce Courses",
+            href: "/services/trainings/commerce-courses",
+            eyebrow: "Trainings · Learning Tracks",
+            description:
+              "Accounting, GST compliance, financial record-keeping and business commerce workflows.",
           },
         ],
       },

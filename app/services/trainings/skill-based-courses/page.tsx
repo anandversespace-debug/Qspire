@@ -28,11 +28,6 @@ export default function SkillBasedCoursesPage() {
           label: "Enquire About Skill Based Courses",
           href: "/services/trainings/register?course=Skill%20Based%20Courses",
         },
-        {
-          label: "Browse Documented Courses",
-          href: "/services/trainings/courses",
-          variant: "secondary",
-        },
       ]}
     />
   );
