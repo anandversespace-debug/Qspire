@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, Menu, ChevronDown, UserCheck, Building2, Phone, Mail } from "lucide-react";
 import { QspireLogo } from "@/components/shared/QspireLogo";
@@ -59,8 +60,18 @@ export function Header({ settings }: { settings?: SiteSettingsData }) {
         </div>
       </div>
 
-      <div className="site-container flex min-h-[88px] items-center justify-between gap-4 py-2 md:min-h-[104px] lg:min-h-[124px]">
-        <QspireLogo />
+      <div className="site-container flex min-h-[76px] items-center justify-between gap-3 py-2 sm:min-h-[88px] sm:gap-4 md:min-h-[104px] lg:min-h-[112px] xl:min-h-[124px]">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3 lg:gap-2.5 xl:gap-3.5">
+          <QspireLogo />
+          <Image
+            src="/iso.png"
+            alt="ISO 9001:2015 Certified"
+            width={1024}
+            height={395}
+            priority
+            className="h-5 w-auto shrink-0 object-contain sm:h-8 md:h-9 lg:h-8 xl:h-10 2xl:h-11"
+          />
+        </div>
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-3 lg:flex xl:gap-6">

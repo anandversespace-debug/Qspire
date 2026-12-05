@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { QspireLogo } from "@/components/shared/QspireLogo";
 import {
@@ -15,7 +16,18 @@ export function Footer({ settings }: { settings: SiteSettingsData }) {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="space-y-4 lg:col-span-4">
-            <QspireLogo variant="dark" />
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <QspireLogo variant="dark" placement="footer" />
+              <div className="shrink-0 rounded-md bg-white px-2 py-1.5 sm:px-2.5">
+                <Image
+                  src="/iso.png"
+                  alt="ISO 9001:2015 Certified"
+                  width={1024}
+                  height={395}
+                  className="block h-6 w-auto object-contain sm:h-8 lg:h-6 xl:h-7 2xl:h-8"
+                />
+              </div>
+            </div>
             <p className="max-w-sm text-sm leading-relaxed text-white/80">
               {settings.footerTagline}
             </p>
