@@ -97,6 +97,14 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="preconnect"
+          href="https://static.cloudflareinsights.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://www.google.com" />
+      </head>
       <body className={`${geist.variable} ${mono.variable} antialiased`}>
         <JsonLd data={organizationSchema} />
         <PublicShell settings={settings}>{children}</PublicShell>

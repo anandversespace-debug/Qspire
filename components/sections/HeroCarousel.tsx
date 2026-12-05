@@ -102,6 +102,8 @@ export function HeroCarousel({ slides }: { slides?: HeroSlideItem[] }) {
               <img
                 src={slide.src}
                 alt={slide.alt}
+                loading={idx === 0 ? "eager" : "lazy"}
+                fetchPriority={idx === 0 ? "high" : "auto"}
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#100047]/85 via-[#100047]/40 to-transparent px-5 py-4 text-left sm:px-6">
@@ -137,7 +139,7 @@ export function HeroCarousel({ slides }: { slides?: HeroSlideItem[] }) {
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          <div className="absolute bottom-4 right-5 z-20 flex items-center gap-2">
+          <div className="absolute bottom-3 right-4 z-20 flex items-center gap-1">
             {resolvedSlides.map((slide, idx) => (
               <button
                 key={slide.id}
@@ -145,13 +147,18 @@ export function HeroCarousel({ slides }: { slides?: HeroSlideItem[] }) {
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Go to slide ${idx + 1}: ${slide.caption}`}
                 aria-current={idx === safeIndex ? "true" : undefined}
-                className={cn(
-                  "h-2.5 rounded-full transition-all cursor-pointer",
-                  idx === safeIndex
-                    ? "w-6 bg-[#dd8540]"
-                    : "w-2.5 bg-white/55 hover:bg-white/85"
-                )}
-              />
+                className="group inline-flex h-8 min-w-8 items-center justify-center rounded-full px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f0b98c] cursor-pointer"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "h-2.5 rounded-full transition-all",
+                    idx === safeIndex
+                      ? "w-6 bg-[#dd8540]"
+                      : "w-2.5 bg-white/55 group-hover:bg-white/85"
+                  )}
+                />
+              </button>
             ))}
           </div>
         </>

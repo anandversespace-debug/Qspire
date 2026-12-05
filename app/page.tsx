@@ -10,7 +10,7 @@ import { Reveal } from "@/components/shared/Reveal";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { ConsultationForm } from "@/components/forms/ConsultationForm";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function HomePage() {
   const [cmsContent, heroSlides] = await Promise.all([
