@@ -6,7 +6,7 @@ import {
 } from "@/lib/cms/store";
 import { TRAININGS_CONTENT } from "@/lib/content/services";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function GET() {
   const [settings, posts, leadership] = await Promise.all([
