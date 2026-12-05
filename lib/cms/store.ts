@@ -7,6 +7,7 @@ import { CAREERS_CONTENT } from "@/lib/content/pages";
 import type {
   BlogPost,
   FormSubmission,
+  HeroSlideItem,
   JobOpening,
   LeadershipMember,
   PageContentData,
@@ -357,6 +358,97 @@ export async function updateLeadershipMember(
 export async function deleteLeadershipMember(id: string): Promise<LeadershipMember | null> {
   const db = await getDb();
   const col = db.collection<LeadershipMember>("leadership");
+  const existing = await col.findOne({ id }, { projection: { _id: 0 } });
+  if (!existing) return null;
+
+  if (existing.imageKey) {
+    try {
+      await deleteResumeFromS3(existing.imageKey);
+    } catch {
+      // Proceed even if S3 object was already removed
+    }
+  }
+
+  await col.deleteOne({ id });
+  return existing;
+}
+
+const DEFAULT_HERO_SLIDES: HeroSlideItem[] = [
+  {
+    id: "hero-slide-1",
+    caption: "QSpire Innovation & Training Campus",
+    alt: "Corporate technology and training campus building",
+    order: 1,
+    imageUrl: "/hero/building-1.svg",
+    updatedAt: "2026-12-05",
+  },
+  {
+    id: "hero-slide-2",
+    caption: "Skill Development & Placement Center",
+    alt: "Modern glass-front corporate center",
+    order: 2,
+    imageUrl: "/hero/building-2.svg",
+    updatedAt: "2026-12-05",
+  },
+  {
+    id: "hero-slide-3",
+    caption: "Enterprise Product & HR Solutions Hub",
+    alt: "Multi-tower business and technology complex",
+    order: 3,
+    imageUrl: "/hero/building-3.svg",
+    updatedAt: "2026-12-05",
+  },
+];
+
+export async function getHeroSlides(): Promise<HeroSlideItem[]> {
+  if (!isMongoConfigured()) return DEFAULT_HERO_SLIDES;
+  try {
+    const db = await getDb();
+    const col = db.collection<HeroSlideItem>("hero_slides");
+    const count = await col.countDocuments();
+    if (count === 0) {
+      await col.bulkWrite(
+        DEFAULT_HERO_SLIDES.map((slide) => ({
+          updateOne: {
+            filter: { id: slide.id },
+            update: { $setOnInsert: { ...slide } },
+            upsert: true,
+          },
+        }))
+      );
+    }
+    const docs = await col
+      .find({}, { projection: { _id: 0 } })
+      .sort({ order: 1, caption: 1 })
+      .toArray();
+    const deduped = Array.from(new Map(docs.map((d) => [d.id, d])).values());
+    const defaultsById = new Map(DEFAULT_HERO_SLIDES.map((s) => [s.id, s.imageUrl]));
+    return deduped.map((d) => ({
+      ...d,
+      imageUrl: d.imageUrl || defaultsById.get(d.id),
+    }));
+  } catch {
+    return DEFAULT_HERO_SLIDES;
+  }
+}
+
+export async function createHeroSlide(slide: HeroSlideItem): Promise<HeroSlideItem> {
+  const db = await getDb();
+  await db.collection<HeroSlideItem>("hero_slides").insertOne({ ...slide });
+  return slide;
+}
+
+export async function updateHeroSlide(slide: HeroSlideItem): Promise<HeroSlideItem | null> {
+  const db = await getDb();
+  const res = await db
+    .collection<HeroSlideItem>("hero_slides")
+    .updateOne({ id: slide.id }, { $set: { ...slide } });
+  return res.matchedCount > 0 ? slide : null;
+}
+
+export async function deleteHeroSlide(id: string): Promise<HeroSlideItem | null> {
+  const db = await getDb();
+  const col = db.collection<HeroSlideItem>("hero_slides");
   const existing = await col.findOne({ id }, { projection: { _id: 0 } });
   if (!existing) return null;
 

@@ -21,7 +21,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { CONTACT_DETAILS, MAIN_NAV, SERVICES_DROPDOWN } from "@/lib/content/site";
+import { ABOUT_DROPDOWN, CONTACT_DETAILS, MAIN_NAV, SERVICES_DROPDOWN } from "@/lib/content/site";
 import type { SiteSettingsData } from "@/lib/cms/store";
 import { cn } from "@/lib/utils";
 
@@ -29,6 +29,7 @@ export function Header({ settings }: { settings?: SiteSettingsData }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [expandedService, setExpandedService] = React.useState<string | null>(null);
+  const [expandedAbout, setExpandedAbout] = React.useState(false);
 
   const phone = settings?.phone || CONTACT_DETAILS.phone;
   const phoneHref = settings?.phoneHref || CONTACT_DETAILS.phoneHref;
@@ -57,7 +58,7 @@ export function Header({ settings }: { settings?: SiteSettingsData }) {
         </div>
       </div>
 
-      <div className="site-container flex min-h-[84px] items-center justify-between gap-4 py-2 md:min-h-[96px] lg:min-h-[112px]">
+      <div className="site-container flex min-h-[88px] items-center justify-between gap-4 py-2 md:min-h-[104px] lg:min-h-[124px]">
         <QspireLogo />
 
         {/* Desktop Navigation */}
@@ -70,6 +71,34 @@ export function Header({ settings }: { settings?: SiteSettingsData }) {
                     ? pathname === "/"
                     : pathname.startsWith(item.href);
 
+                if (item.label === "About") {
+                  return (
+                    <NavigationMenuItem key={item.href}>
+                      <NavigationMenuTrigger
+                        className={cn(isActive && "text-[var(--primary)] font-semibold")}
+                      >
+                        About
+                      </NavigationMenuTrigger>
+                      <NavigationMenuContent>
+                        <ul className="w-[240px] space-y-1 p-3">
+                          {ABOUT_DROPDOWN.map((sub) => (
+                            <li key={sub.href}>
+                              <NavigationMenuLink asChild>
+                                <Link
+                                  href={sub.href}
+                                  className="block rounded-lg px-3 py-2 text-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--surface-accent)] hover:text-[var(--primary)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+                                >
+                                  {sub.label}
+                                </Link>
+                              </NavigationMenuLink>
+                            </li>
+                          ))}
+                        </ul>
+                      </NavigationMenuContent>
+                    </NavigationMenuItem>
+                  );
+                }
+
                 if (item.label === "Services") {
                   return (
                     <NavigationMenuItem key={item.href}>
@@ -79,7 +108,7 @@ export function Header({ settings }: { settings?: SiteSettingsData }) {
                         Services
                       </NavigationMenuTrigger>
                       <NavigationMenuContent>
-                        <div className="grid w-full gap-6 p-6 md:grid-cols-2 lg:grid-cols-4">
+                        <div className="grid w-[min(calc(100vw-2.5rem),840px)] gap-6 p-6 md:grid-cols-2 lg:grid-cols-4">
                           {SERVICES_DROPDOWN.map((category) => (
                             <div key={category.slug} className="space-y-3">
                               <NavigationMenuLink asChild>
@@ -216,6 +245,52 @@ export function Header({ settings }: { settings?: SiteSettingsData }) {
 
                 <nav aria-label="Mobile Navigation" className="space-y-1">
                   {MAIN_NAV.map((item) => {
+                    if (item.label === "About") {
+                      return (
+                        <div key={item.href} className="border-b border-[var(--border)] py-2">
+                          <div className="flex items-center justify-between">
+                            <Link
+                              href="/about"
+                              onClick={() => setMobileOpen(false)}
+                              className="flex-1 rounded-lg px-3 py-2.5 text-base font-semibold text-[var(--foreground)] hover:bg-[var(--surface-accent)] hover:text-[var(--primary)]"
+                            >
+                              About
+                            </Link>
+                            <button
+                              type="button"
+                              aria-expanded={expandedAbout}
+                              aria-label="Toggle About sub-items"
+                              onClick={() => setExpandedAbout((prev) => !prev)}
+                              className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[var(--muted-foreground)] hover:bg-[var(--surface-accent)] cursor-pointer"
+                            >
+                              <ChevronDown
+                                className={cn(
+                                  "h-4 w-4 transition-transform duration-200",
+                                  expandedAbout && "rotate-180"
+                                )}
+                                aria-hidden="true"
+                              />
+                            </button>
+                          </div>
+                          {expandedAbout && (
+                            <ul className="my-1 ml-3 space-y-1 border-l border-[var(--border)] pl-4">
+                              {ABOUT_DROPDOWN.map((sub) => (
+                                <li key={sub.href}>
+                                  <Link
+                                    href={sub.href}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="block rounded-md px-2 py-1.5 text-sm text-[var(--muted-foreground)] hover:text-[var(--primary)]"
+                                  >
+                                    {sub.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      );
+                    }
+
                     if (item.label === "Services") {
                       return (
                         <div key={item.href} className="border-b border-[var(--border)] py-2">

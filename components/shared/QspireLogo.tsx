@@ -34,7 +34,7 @@ export function QspireLogo({
           "max-w-full overflow-hidden",
           isFooter
             ? "w-[280px] sm:w-[360px]"
-            : "w-[200px] sm:w-[270px] lg:w-[340px]",
+            : "w-[220px] sm:w-[300px] lg:w-[380px]",
           isDark && "rounded-md bg-white px-3 py-2"
         )}
       >

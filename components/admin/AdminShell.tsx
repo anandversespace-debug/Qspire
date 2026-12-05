@@ -12,6 +12,7 @@ import {
   Users,
   UserCheck,
   Briefcase,
+  ImageIcon,
   LogOut,
   ExternalLink,
   Menu,
@@ -32,6 +33,7 @@ import { cn } from "@/lib/utils";
 const ADMIN_MAIN_LINKS = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Site Settings", href: "/admin/settings", icon: Settings },
+  { label: "Hero Section", href: "/admin/hero", icon: ImageIcon },
   { label: "Page Content", href: "/admin/pages", icon: FileText },
   { label: "Directors & Team", href: "/admin/leadership", icon: UserCheck },
   { label: "Openings Management", href: "/admin/openings", icon: Briefcase },

@@ -86,6 +86,16 @@ export interface JobOpening {
   updatedAt: string;
 }
 
+export interface HeroSlideItem {
+  id: string;
+  caption: string;
+  alt: string;
+  order: number;
+  imageKey?: string;
+  imageUrl?: string;
+  updatedAt: string;
+}
+
 export type SubmissionFormSlug =
   | "consultation"
   | "project"

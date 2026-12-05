@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="none">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="1200" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F7FC"/>
+      <stop offset="100%" stop-color="#EDE7F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#sky3)"/>
+  <rect x="0" y="458" width="1200" height="62" fill="#E5E1EE"/>
+  <rect x="260" y="100" width="210" height="358" rx="8" fill="#100047"/>
+  <rect x="500" y="65" width="230" height="393" rx="8" fill="#19006C"/>
+  <rect x="760" y="135" width="190" height="323" rx="8" fill="#32127D"/>
+  <rect x="290" y="136" width="150" height="20" rx="3" fill="#F0B98C"/>
+  <rect x="290" y="176" width="150" height="20" rx="3" fill="#F5F2FC" opacity="0.75"/>
+  <rect x="290" y="216" width="150" height="20" rx="3" fill="#F5F2FC" opacity="0.75"/>
+  <rect x="290" y="256" width="150" height="20" rx="3" fill="#F5F2FC" opacity="0.75"/>
+  <rect x="290" y="296" width="150" height="20" rx="3" fill="#F5F2FC" opacity="0.75"/>
+  <rect x="535" y="105" width="70" height="44" rx="4" fill="#F5F2FC" opacity="0.85"/>
+  <rect x="625" y="105" width="70" height="44" rx="4" fill="#DD8540"/>
+  <rect x="535" y="168" width="70" height="44" rx="4" fill="#F5F2FC" opacity="0.85"/>
+  <rect x="625" y="168" width="70" height="44" rx="4" fill="#F5F2FC" opacity="0.85"/>
+  <rect x="535" y="231" width="70" height="44" rx="4" fill="#F5F2FC" opacity="0.85"/>
+  <rect x="625" y="231" width="70" height="44" rx="4" fill="#F5F2FC" opacity="0.85"/>
+  <rect x="535" y="294" width="70" height="44" rx="4" fill="#F5F2FC" opacity="0.85"/>
+  <rect x="625" y="294" width="70" height="44" rx="4" fill="#F5F2FC" opacity="0.85"/>
+  <rect x="790" y="170" width="130" height="22" rx="4" fill="#F5F2FC" opacity="0.78"/>
+  <rect x="790" y="210" width="130" height="22" rx="4" fill="#F5F2FC" opacity="0.78"/>
+  <rect x="790" y="250" width="130" height="22" rx="4" fill="#DD8540" opacity="0.9"/>
+  <rect x="790" y="290" width="130" height="22" rx="4" fill="#F5F2FC" opacity="0.78"/>
+</svg>

@@ -10,8 +10,11 @@ export async function GET(
     const { key } = await context.params;
     const decodedKey = decodeURIComponent(key);
 
-    // Only allow public media keys under leadership/, never resumes/
-    if (!decodedKey.startsWith("leadership/") || decodedKey.includes("..")) {
+    // Only allow public media keys under leadership/ or hero/, never resumes/
+    if (
+      (!decodedKey.startsWith("leadership/") && !decodedKey.startsWith("hero/")) ||
+      decodedKey.includes("..")
+    ) {
       throw new ApiError(400, "Invalid media key.");
     }
 

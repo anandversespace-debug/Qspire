@@ -83,7 +83,7 @@ const NavigationMenuViewport = React.forwardRef<
     <NavigationMenuPrimitive.Viewport
       ref={ref}
       className={cn(
-        "relative w-[min(calc(100vw-2rem),840px)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] text-[var(--popover-foreground)] shadow-[0_8px_24px_rgb(25_0_108_/_8%)]",
+        "relative w-auto max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] text-[var(--popover-foreground)] shadow-[0_8px_24px_rgb(25_0_108_/_8%)]",
         className
       )}
       {...props}

@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppFloatingButton } from "@/components/shared/WhatsAppFloatingButton";
 import type { SiteSettingsData } from "@/lib/cms/store";
 
 export function PublicShell({
@@ -32,6 +33,7 @@ export function PublicShell({
         {children}
       </main>
       <Footer settings={settings} />
+      <WhatsAppFloatingButton />
     </div>
   );
 }

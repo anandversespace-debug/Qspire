@@ -2,53 +2,54 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { HOME_CONTENT } from "@/lib/content/home";
-import { getLeadershipMembers, getPageContent } from "@/lib/cms/store";
+import { getHeroSlides, getPageContent } from "@/lib/cms/store";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { ProcessTimeline } from "@/components/shared/ProcessTimeline";
-import { ImagePlaceholder } from "@/components/shared/ImagePlaceholder";
 import { Reveal } from "@/components/shared/Reveal";
+import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { ConsultationForm } from "@/components/forms/ConsultationForm";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [cmsContent, leadershipMembers] = await Promise.all([
+  const [cmsContent, heroSlides] = await Promise.all([
     getPageContent(),
-    getLeadershipMembers(),
+    getHeroSlides(),
   ]);
 
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-[var(--border)] bg-[var(--background)]">
-        <div className="site-container site-section">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <Reveal immediate className="space-y-6 lg:col-span-8">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-[var(--brand-accent-text)]">
-                {cmsContent.homeHeroEyebrow}
-              </p>
-              <h1 className="display-heading text-[var(--foreground)]">
-                {cmsContent.homeHeroHeading}
-              </h1>
-              <p className="max-w-[720px] text-base text-[var(--muted-foreground)] sm:text-lg">
-                {cmsContent.homeHeroDescription}
-              </p>
-              <div className="flex flex-wrap gap-4 pt-2">
-                <Button asChild size="lg">
-                  <Link href={HOME_CONTENT.hero.primaryCta.href}>
-                    {HOME_CONTENT.hero.primaryCta.label}
-                  </Link>
-                </Button>
-                <Button asChild variant="secondary" size="lg">
-                  <Link href={HOME_CONTENT.hero.secondaryCta.href}>
-                    {HOME_CONTENT.hero.secondaryCta.label}
-                  </Link>
-                </Button>
-              </div>
-            </Reveal>
-          </div>
+      <section className="brand-dark relative flex min-h-[500px] items-center justify-center overflow-hidden border-b border-white/10 sm:min-h-[560px] lg:min-h-[620px]">
+        <HeroCarousel slides={heroSlides} />
+        <div className="site-container relative z-10 py-16 sm:py-20 lg:py-24">
+          <Reveal
+            immediate
+            className="mx-auto flex w-full max-w-[900px] flex-col items-center justify-center space-y-6 text-center"
+          >
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-[#f0b98c]">
+              {cmsContent.homeHeroEyebrow}
+            </p>
+            <h1 className="display-heading text-center text-white">
+              {cmsContent.homeHeroHeading}
+            </h1>
+            <p className="mx-auto max-w-[680px] text-center text-base text-white/85 sm:text-lg">
+              {cmsContent.homeHeroDescription}
+            </p>
+            <div className="flex w-full flex-wrap items-center justify-center gap-4 pt-2">
+              <Button asChild variant="accent" size="lg">
+                <Link href={HOME_CONTENT.hero.primaryCta.href}>
+                  {HOME_CONTENT.hero.primaryCta.label}
+                </Link>
+              </Button>
+              <Button asChild variant="darkOutline" size="lg">
+                <Link href={HOME_CONTENT.hero.secondaryCta.href}>
+                  {HOME_CONTENT.hero.secondaryCta.label}
+                </Link>
+              </Button>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -97,120 +98,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Featured Courses */}
-      <section className="site-section bg-[var(--background)] border-b border-[var(--border)]">
-        <div className="site-container space-y-10">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionHeading
-              index={HOME_CONTENT.featuredCourses.index}
-              heading={HOME_CONTENT.featuredCourses.heading}
-              description={HOME_CONTENT.featuredCourses.description}
-            />
-            <Button asChild variant="secondary" className="shrink-0 self-start lg:self-auto">
-              <Link href={HOME_CONTENT.featuredCourses.href}>
-                {HOME_CONTENT.featuredCourses.ctaLabel}
-              </Link>
-            </Button>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {HOME_CONTENT.featuredCourses.courses.map((course) => (
-              <Reveal key={course}>
-                <Link
-                  href="/services/trainings#courses"
-                  className="group flex h-full flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--background)] p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--primary)]/30 hover:shadow-[0_8px_24px_rgb(25_0_108_/_8%)]"
-                >
-                  <div className="space-y-2">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--brand-accent-text)]">
-                      3–4 Months Listed
-                    </span>
-                    <h3 className="text-base font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)]">
-                      {course}
-                    </h3>
-                  </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[var(--primary)]">
-                    Learn more
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Meet Our Leadership */}
-      <section className="site-section bg-[var(--surface)] border-b border-[var(--border)]">
-        <div className="site-container">
-          <Reveal className="grid items-center gap-8 rounded-xl border border-[var(--border)] bg-[var(--background)] p-6 sm:p-10 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-6">
-              <SectionHeading
-                index={HOME_CONTENT.leadership.index}
-                heading={HOME_CONTENT.leadership.heading}
-                description={HOME_CONTENT.leadership.description}
-              />
-              <Button asChild variant="primary">
-                <Link href={HOME_CONTENT.leadership.href}>
-                  {HOME_CONTENT.leadership.ctaLabel}
-                </Link>
-              </Button>
-            </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:col-span-6">
-              {leadershipMembers
-                .filter((m) => !m.category || m.category === "director")
-                .map((director) => {
-                  const portraitSrc = director.imageKey
-                    ? `/api/media/${encodeURIComponent(director.imageKey)}`
-                    : director.imageUrl;
-                  return (
-                    <div key={director.id} className="space-y-2.5">
-                      {portraitSrc ? (
-                        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={portraitSrc}
-                            alt={director.name}
-                            className="h-full w-full object-cover object-top"
-                          />
-                        </div>
-                      ) : (
-                        <ImagePlaceholder
-                          label={director.name}
-                          hint="4:5 Portrait"
-                          aspectRatio="4/5"
-                          variant="portrait"
-                        />
-                      )}
-                      <div>
-                        <p className="text-sm font-semibold text-[var(--foreground)]">
-                          {director.name}
-                        </p>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--brand-accent-text)]">
-                          {director.role}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* How to Get Started */}
-      <section className="site-section bg-[var(--background)] border-b border-[var(--border)]">
-        <div className="site-container space-y-10">
-          <SectionHeading
-            index={HOME_CONTENT.howToGetStarted.index}
-            heading={HOME_CONTENT.howToGetStarted.heading}
-            description={HOME_CONTENT.howToGetStarted.description}
-          />
-          <ProcessTimeline steps={HOME_CONTENT.howToGetStarted.steps} />
-        </div>
-      </section>
-
       {/* Request a Consultation */}
-      <section className="site-section bg-[var(--surface)]">
+      <section className="site-section bg-[var(--background)]">
         <div className="site-container">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
